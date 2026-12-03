@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Miamalin</title>
+<meta name="description" content="Miamalin : tes menus de la semaine, équilibrés et dans ton budget, avec la liste de courses prête pour ton magasin. Gratuit.">
+<meta name="theme-color" content="#ff5a36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE sobre et rassurant, comme l'appli
+   IDEA la page d'une appli Apple : fond gris clair, grandes cartes blanches, l'appli en vrai dans un téléphone
+   PICTURE l'appli Miamalin vivante dans un iPhone, Glouglou à côté
+   COLOUR gris #f5f5f7, blanc, encre #1d1d1f, bleu système pour l'action ; orange-rose de la marque dans le logo et les tuiles, comme dans l'appli
+   TYPE police système (SF Pro) / Inter, comme l'appli
+   LAYOUT laptop : titre et preuves à gauche, téléphone à droite ; mobile : titre, téléphone, boutons */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--card:light-dark(#fff,#1c1c1e);--fill:light-dark(#f0f0f3,#2c2c2e);--ink:light-dark(#1d1d1f,#f5f5f7);--mute:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#e5e5ea,#38383a);--blue:light-dark(#0066d6,#2997ff);--tom:#ff7a1a;--rasp:#ff375f;--gold:#ffc53d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;border:0;font:600 17px/1 inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.b1{background:var(--blue);color:#fff}
+.b1:hover{filter:brightness(1.08)}
+.b2{background:var(--fill);color:var(--blue)}
+.b2:hover{background:light-dark(#e8e8ed,#3a3a3c)}
+.b3{background:var(--blue);color:#fff}
+.b3:hover{filter:brightness(1.08)}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 21px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo img{width:34px;height:34px;border-radius:9px}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute)}
+nav .links a:hover{color:var(--ink)}
+nav{background:light-dark(rgba(245,245,247,.82),rgba(0,0,0,.8))}
+nav .btn{min-height:40px;padding:0 16px;font-size:14.5px}
+.hero{overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,84px);font-weight:800}
+.hero .lead{font-size:clamp(19px,1.7vw,22px);max-width:30em;margin:22px 0 28px;color:var(--mute)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;max-width:520px}
+.proof div{background:var(--card);border-radius:18px;padding:14px 16px}
+.proof b{display:block;font:800 30px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;white-space:nowrap}
+.proof span{font-size:14px;color:var(--mute)}
+.stage{position:relative;height:620px;display:grid;place-items:center}
+.stage::before{content:'';position:absolute;width:440px;height:440px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--rasp) 26%,transparent),transparent);left:50%;top:50%;transform:translate(-50%,-50%)}
+.phone{position:relative;width:300px;height:620px;border-radius:52px;padding:10px;background:#16110f;box-shadow:0 0 0 2px #3a3a3c inset,0 40px 80px rgba(0,0,0,.18)}
+.scr{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;background:var(--bg)}
+.scr iframe{position:absolute;top:0;left:0;width:393px;height:843px;border:0;transform:scale(.712);transform-origin:0 0;background:var(--bg)}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:16px;background:#000;z-index:2}
+.glou{position:absolute;width:150px;left:calc(50% - 250px);bottom:30px;filter:drop-shadow(0 18px 24px rgba(10,60,140,.35));animation:bob 3.4s ease-in-out infinite;border-radius:28px}
+.tag{position:absolute;right:calc(50% - 255px);top:150px;z-index:3;background:#fff;color:#1b1310;border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px rgba(90,10,20,.25);transform:rotate(4deg)}
+.tag small{display:block;font-size:12.5px;color:#6b5f5a;font-weight:600}
+.tag b{font:800 28px/1.1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;white-space:nowrap}
+.tag i{display:block;font-style:normal;color:#0a8f4e;font-weight:700;font-size:13px}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.glou{animation:none}html{scroll-behavior:auto}}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.sec-h h2{font-size:clamp(34px,4.2vw,52px);font-weight:800}
+.sec-h p{margin:0;color:var(--mute);font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.step .n{font-weight:700;font-size:15px;color:var(--blue)}
+.step h3{font-size:23px}
+.step p{margin:0;color:var(--mute)}
+.mini{background:var(--fill);border-radius:16px;padding:14px;font-size:14px}
+.mini .big{font:800 34px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:91%;background:#30d158;border-radius:6px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row em{font-style:normal;color:var(--mute);white-space:nowrap}
+.chk{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--blue);vertical-align:-3px;margin-right:8px}
+.chk.on{background:var(--blue)}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.f{border-radius:22px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.f .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.f .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:19px}
+.f p{margin:0;color:var(--mute);font-size:15px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.w{border-radius:28px;padding:30px;color:#fff}
+.w.s{background:linear-gradient(150deg,#5b2bd6,#2a1170)}
+.w.fa{background:linear-gradient(150deg,#ff9f0a,#e0480f)}
+.w h3{font-size:30px;margin-bottom:14px}
+.w ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16.5px}
+.gl .in{background:var(--card);border-radius:28px;padding:clamp(24px,4vw,48px)}
+.gl .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.gl img{width:min(300px,100%);border-radius:40px;justify-self:center}
+.gl h2{font-size:clamp(34px,4.2vw,52px)}
+.gl p{font-size:18px;max-width:34em}
+.gl p{color:var(--mute)}
+.gl .btn{background:var(--blue);color:#fff}
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:900px;margin:0 auto}
+.p{border-radius:28px;padding:30px;background:var(--card);display:flex;flex-direction:column;gap:14px}
+.p.plus{border:0;background:linear-gradient(150deg,#2a1170,#5b2bd6);color:#fff}
+.p h3{font-size:26px}
+.p .amt{font:800 46px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif}
+.p .amt small{font:600 16px inherit;opacity:.8}
+.p ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.p li{padding-left:28px;position:relative}
+.p li::before{content:"";position:absolute;left:2px;top:6px;width:14px;height:8px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);color:light-dark(#1f9d45,#30d158)}
+.p.plus li::before{color:var(--gold)}
+.p .note{font-size:14px;opacity:.85;margin:0}
+.p .btn{margin-top:auto}
+.gold{background:linear-gradient(135deg,#ffd166,#ff9f0a);color:#3a2200}
+.inst .in{background:light-dark(#1d1d1f,#1c1c1e);color:#f5f5f7;border-radius:28px;padding:clamp(24px,4vw,48px)}
+.inst .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.inst h2{font-size:clamp(34px,4.2vw,52px)}
+.inst .lead{color:#a1a1a6;font-size:17px}
+.tabs{display:inline-flex;background:#3a3a3c;border-radius:10px;padding:2px;gap:2px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:0;background:none;color:#d1d1d6;font:600 15px inherit;padding:9px 16px;border-radius:8px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#636366;color:#fff}
+.ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.ol li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:#2c2c2e;border-radius:18px;padding:16px}
+.ol li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:700 17px/36px inherit;text-align:center}
+.ol b{display:block}
+.ol span{color:#a1a1a6;font-size:15px}
+.k{display:inline-block;background:#48484a;border-radius:7px;padding:1px 7px;font-weight:600;color:#fff}
+.faq{max-width:860px;margin:0 auto}
+.faq h2{font-size:clamp(34px,4.2vw,52px);margin-bottom:24px}
+details{border-top:1px solid var(--line);padding:18px 0}
+.faq{background:var(--card);border-radius:28px;padding:clamp(24px,4vw,44px)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--blue)}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--mute)}
+.end{text-align:center}
+.end .in{background:linear-gradient(135deg,#ff9f0a,#ff375f);color:#fff;border-radius:28px;padding:clamp(32px,5vw,64px) 20px}
+.end h2{font-size:clamp(38px,5vw,64px);margin-bottom:14px}
+.end p{font-size:18px;opacity:.95;margin:0 0 26px}
+.end .ctas{justify-content:center}
+.end .b1{background:#fff;color:#d6304e}
+.end .b2{background:rgba(255,255,255,.2);color:#fff}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .in div{margin-left:auto;display:flex;flex-wrap:wrap;gap:18px}
+@media(max-width:1000px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links a.opt{display:none}}
+@media(max-width:860px){.hero .in,.gl .in,.inst .in,.sec-h{grid-template-columns:minmax(0,1fr)}.hero .in{gap:20px}.hero .left{display:contents}.hero h1{order:1}.hero .lead{order:2;margin:0}.stage{order:3}.ctas{order:4}.proof{order:5;margin-top:4px}.stage{height:560px;place-items:start center}.phone{transform:scale(.9);transform-origin:top center}.glou{width:110px;left:calc(50% - 200px)}.tag{right:calc(50% - 205px)}}
+@media(max-width:600px){nav .links{display:none}nav .btn{margin-left:auto}.steps,.who,.price,.feat{grid-template-columns:minmax(0,1fr)}.proof b{font-size:24px}.stage{height:500px}.phone{transform:scale(.8)}.glou{width:88px;left:calc(50% - 168px);bottom:40px}.tag{right:calc(50% - 175px);top:110px;padding:9px 12px}.tag b{font-size:22px}.ctas .btn{flex:1 1 100%}.proof{gap:8px}.proof div{padding:12px}.proof span{font-size:13px}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+ <a class="logo" href="#top"><img src="icon-192.png" alt="">Miamalin</a>
+ <div class="links"><a href="#comment">Comment ça marche</a><a class="opt" href="#fonctions">Fonctionnalités</a><a href="#prix">Prix</a><a href="#installer">Installer</a><a class="opt" href="#faq">FAQ</a></div>
+ <a class="btn b3" href="app.html">Ouvrir l’appli</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="in">
+ <div class="left">
+  <h1>Mange mieux.<br>Paie moins.</h1>
+  <p class="lead">Dis ton budget, Miamalin compose tes repas de la semaine, équilibrés, et te donne la liste de courses rangée dans l’ordre des rayons de ton magasin.</p>
+  <div class="ctas"><a class="btn b1" href="#installer" id="heroInstall">Installer gratuitement</a><a class="btn b2" href="app.html">Essayer sans installer</a></div>
+  <div class="proof">
+   <div><b>574</b><span>recettes de 51 pays</span></div>
+   <div><b>9</b><span>enseignes comparées</span></div>
+   <div><b>0 €</b><span>sans pub ni compte obligatoire</span></div>
+  </div>
+ </div>
+ <div class="stage" aria-label="Aperçu de l’appli Miamalin">
+  <div class="phone"><div class="notch"></div><div class="scr"><iframe src="app.html?apercu=1" title="Appli Miamalin en direct" loading="lazy"></iframe></div></div>
+  <img class="glou" src="glouglou-512.png" alt="Glouglou, la goutte d’eau mascotte de Miamalin">
+ </div>
+</div></header>
+
+<section class="band" id="comment"><div class="in">
+ <div class="sec-h"><h2>Ta semaine prête en 30 secondes</h2><p>Pas besoin de chercher quoi manger, ni de calculer : Miamalin fait le menu, l’équilibre et l’addition pour toi.</p></div>
+ <div class="steps">
+  <div class="step"><span class="n">Étape 1</span><h3>Dis ton budget</h3><p>Combien vous êtes, ce que tu veux dépenser, ton magasin et ce que tu manges : viande, végé, vegan, sans porc.</p>
+   <div class="mini"><div class="row"><span>Personnes</span><b>2</b></div><div class="row"><span>Budget</span><b>60 € / semaine</b></div><div class="row"><span>Magasin</span><b>Lidl</b></div></div></div>
+  <div class="step"><span class="n">Étape 2</span><h3>Reçois ton menu</h3><p>14 repas variés, jamais deux fois le même plat, vérifiés sur 7 repères santé. Un plat ne te plaît pas ? Change-le en un geste.</p>
+   <div class="mini"><span style="color:var(--mute)">Tes courses</span><div class="big">54,82 €</div><div class="bar"><i></i></div><span style="color:var(--mute)">Il te reste 5,18 € cette semaine</span></div></div>
+  <div class="step"><span class="n">Étape 3</span><h3>Fais tes courses</h3><p>La liste est triée par rayon, au gramme près. Tu coches au fur et à mesure, et tu sors du magasin sans rien oublier.</p>
+   <div class="mini"><div class="row"><span><i class="chk on"></i>Lentilles corail</span><em>500 g</em></div><div class="row"><span><i class="chk on"></i>Carottes</span><em>1 kg</em></div><div class="row"><span><i class="chk"></i>Lait de coco</span><em>400 ml</em></div></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="fonctions" style="padding-top:0"><div class="in">
+ <div class="sec-h"><h2>Tout pour bien manger, dans une seule appli</h2><p>Ce qui est éparpillé dans cinq applis différentes chez les autres est réuni ici, et la plupart est gratuit.</p></div>
+ <div class="feat" id="featGrid"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+ <div class="who">
+  <div class="w s"><h3>Tu es étudiant</h3><ul><li>Des menus calculés pour les petits budgets, sans sauter de repas</li><li>Une plaque et un micro-ondes suffisent</li><li>Le batch cooking du dimanche : tu cuisines une fois, tu manges toute la semaine</li><li>Le comparateur te dit où ta liste coûte le moins cher</li></ul></div>
+  <div class="w fa"><h3>Vous êtes une famille</h3><ul><li>Des portions pour 2 à 6 personnes, enfants compris</li><li>Des repas équilibrés pour toute la maison, rapides en semaine</li><li>Béa, l’assistante, aide quand un enfant boude les légumes</li><li>Anti-gaspi : quoi faire des restes, aliment par aliment</li></ul></div>
+ </div>
+</div></section>
+
+<section class="gl band" style="padding-top:0"><div class="in">
+ <img src="glouglou-512.png" alt="Glouglou, la goutte d’eau de Miamalin">
+ <div><h2>Glouglou te rappelle de boire</h2><p>Glouglou se remplit à chaque verre d’eau que tu bois. Oublie-le trop longtemps et il a soif ! Ajoute-le sur l’écran d’accueil de ton téléphone pour le suivre d’un coup d’œil.</p><a class="btn" href="app.html#glouglou">Rencontrer Glouglou</a></div>
+</div></section>
+
+<section class="band" id="prix"><div class="in">
+ <div class="sec-h"><h2>Gratuit. Miamalin+ si tu veux plus.</h2><p>L’essentiel reste gratuit pour toujours. Miamalin+ débloque toutes les recettes et tous les programmes, avec 7 jours d’essai.</p></div>
+ <div class="price">
+  <div class="p"><h3>Gratuit</h3><div class="amt">0 €</div><ul><li>Menus de la semaine dans ton budget</li><li>Liste de courses par rayon</li><li>Comparateur de 9 enseignes</li><li>Anti-gaspi et batch cooking</li><li>158 recettes et 3 programmes</li><li>Béa et Glouglou</li></ul><a class="btn b3" href="app.html">Commencer gratuitement</a></div>
+  <div class="p plus"><h3>Miamalin+</h3><div class="amt">2,99 € <small>/ mois</small></div><p class="note">ou 24,99 € par an, soit 2,08 € par mois</p><ul><li>Tout le gratuit</li><li>Les 574 recettes du monde</li><li>Les 12 programmes : Winter Arc, Summer Body, Sèche, Jeûne 16:8…</li><li>Des menus encore plus variés</li></ul><a class="btn gold" href="app.html">Essayer 7 jours gratuitement</a><p class="note">Sans engagement, résiliable à tout moment.</p></div>
+ </div>
+</div></section>
+
+<section class="inst band" id="installer" style="padding-top:0"><div class="in">
+ <div><h2>Installe Miamalin en 3 touches</h2><p class="lead">Miamalin s’installe directement depuis ce site, sans passer par un store. L’icône arrive sur ton écran d’accueil et l’appli s’ouvre en plein écran, comme les autres.</p><button class="btn b3" id="instBtn" hidden>Installer l’appli maintenant</button></div>
+ <div>
+  <div class="tabs" role="tablist"><button role="tab" data-os="ios" aria-selected="true">iPhone</button><button role="tab" data-os="and" aria-selected="false">Android</button><button role="tab" data-os="pc" aria-selected="false">Ordinateur</button></div>
+  <ol class="ol" id="steps"></ol>
+ </div>
+</div></section>
+
+<section class="band" id="faq"><div class="faq">
+ <h2>Questions fréquentes</h2>
+ <details><summary>C’est vraiment gratuit ?</summary><p>Oui. Les menus, la liste de courses, le comparateur, l’anti-gaspi, le batch cooking, Béa et Glouglou sont gratuits, sans publicité. Miamalin+ est un abonnement facultatif qui débloque plus de recettes et de programmes.</p></details>
+ <details><summary>Les prix sont-ils exacts ?</summary><p>Ce sont des estimations établies à partir de prix moyens et des écarts entre enseignes relevés en 2026. Le total réel varie selon ton magasin et les promotions, mais l’ordre de grandeur est fiable pour tenir ton budget.</p></details>
+ <details><summary>Faut-il créer un compte ?</summary><p>Non. Tu peux tout utiliser sans compte : tes menus restent enregistrés sur ton téléphone. Un compte sert seulement à retrouver tes données sur un autre appareil et à gérer Miamalin+.</p></details>
+ <details><summary>Est-ce adapté si je suis un régime ou que je fais du sport ?</summary><p>Miamalin propose des menus végétariens, vegan, sans porc ou pauvres en glucides, et des programmes comme Prise de masse ou Sèche. Ce sont des conseils généraux : en cas de maladie, de grossesse ou de trouble alimentaire, demande l’avis d’un médecin ou d’un diététicien.</p></details>
+ <details><summary>Pourquoi l’appli n’est pas sur l’App Store ?</summary><p>Miamalin est une appli web installable : elle fonctionne sur iPhone, Android et ordinateur sans passer par un store, et se met à jour toute seule. Les versions App Store et Google Play viendront plus tard.</p></details>
+ <details><summary>Comment résilier Miamalin+ ?</summary><p>Dans l’appli : Réglages, puis Mon compte, puis Gérer mon abonnement. La résiliation prend effet à la fin de la période en cours.</p></details>
+</div></section>
+
+<section class="end band" style="padding-top:0"><div class="in">
+ <h2>Ta première semaine t’attend</h2>
+ <p>Gratuit, sans compte, prêt en 30 secondes.</p>
+ <div class="ctas"><a class="btn b1" href="app.html">Ouvrir Miamalin</a><a class="btn b2" href="#installer">L’installer sur mon téléphone</a></div>
+</div></section>
+
+<footer><div class="in">
+ <a class="logo" href="#top" style="font-size:17px"><img src="icon-192.png" alt="" style="width:26px;height:26px;border-radius:7px">Miamalin</a>
+ <span>Projet étudiant · 2026</span>
+ <div><a href="mailto:bonjour@miamalin.fr">Contact</a><a href="#faq">FAQ</a><a href="#prix">Miamalin+</a></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const FEAT=[
+ ['#ff7a1a','<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>','Budget tenu à l’euro près','Le menu s’adapte à ce que tu veux dépenser. Si c’est trop serré, Miamalin te conseille au lieu de vider tes repas.'],
+ ['#30d158','<path d="M12 21s-7-4.5-7-11a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 6.5-7 11-7 11z"/>','Menus équilibrés','Légumes, légumineuses, poisson, féculents complets : chaque semaine est vérifiée sur 7 repères inspirés du PNNS.'],
+ ['#0a84ff','<path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/>','Comparateur de magasins','Ta liste chiffrée chez Lidl, Aldi, Leclerc, Carrefour, Auchan et 4 autres. Tu vois tout de suite où c’est le moins cher.'],
+ ['#1f9d55','<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/>','Anti-gaspi','Ce qui va te rester, combien ça vaut, quoi en faire, et une recette pour finir tes restes.'],
+ ['#ff9f0a','<path d="M4 10h16v3a8 8 0 0 1-16 0z"/><path d="M2 10h20M9 4c1 1-1 2 0 3M14 4c1 1-1 2 0 3"/>','Batch cooking','Le plan de ta session du dimanche, étape par étape, et où ranger chaque plat : frigo ou congélateur.'],
+ ['#5b2bd6','<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>','12 programmes','Winter Arc, Summer Body, Méditerranéen, Flexitarien, Prise de masse… Ton menu change vraiment, toujours dans ton budget.'],
+ ['#ff2d6f','<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>','Béa, ton assistante','Combien de temps se garde le riz cuit ? Quel programme pour moi ? Béa répond, pour les étudiants comme pour les familles.'],
+ ['#3aa0ff','<path d="M12 2.7C9 7 6 10.2 6 14a6 6 0 0 0 12 0c0-3.8-3-7-6-11.3z"/>','Glouglou','La goutte d’eau qui se remplit quand tu bois. Ton rappel d’hydratation, même sur l’écran d’accueil.']];
+$('#featGrid').innerHTML=FEAT.map(f=>'<div class="f"><span class="ico" style="background:'+f[0]+'"><svg viewBox="0 0 24 24">'+f[1]+'</svg></span><h3>'+f[2]+'</h3><p>'+f[3]+'</p></div>').join('');
+const OS={
+ ios:[['Ouvre l’appli dans Safari','Touche <span class="k">Ouvrir l’appli</span> en haut de cette page. Sur iPhone, il faut passer par Safari.'],['Touche le bouton Partager','Le carré avec une flèche vers le haut, en bas de l’écran.'],['Choisis « Sur l’écran d’accueil »','Puis <span class="k">Ajouter</span>. L’icône Miamalin apparaît à côté de tes autres applis.']],
+ and:[['Ouvre l’appli dans Chrome','Touche <span class="k">Ouvrir l’appli</span> en haut de cette page.'],['Ouvre le menu ⋮','Les trois points en haut à droite de Chrome.'],['Touche « Installer l’application »','Ou <span class="k">Ajouter à l’écran d’accueil</span>. Miamalin s’installe comme une appli normale.']],
+ pc:[['Ouvre l’appli dans Chrome ou Edge','Touche <span class="k">Ouvrir l’appli</span> en haut de cette page.'],['Clique sur l’icône d’installation','Dans la barre d’adresse, à droite : un petit écran avec une flèche.'],['Ou ouvre-la sur ton téléphone','Envoie-toi l’adresse de cette page : c’est sur téléphone que Miamalin est le plus pratique, en magasin.']]};
+function showOS(o){$('#steps').innerHTML=OS[o].map(s=>'<li><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></li>').join('');document.querySelectorAll('[data-os]').forEach(b=>b.setAttribute('aria-selected',b.dataset.os===o))}
+const ua=navigator.userAgent;showOS(/iPhone|iPad|iPod/.test(ua)?'ios':/Android/.test(ua)?'and':/Macintosh|Windows|Linux/.test(ua)?'pc':'ios');
+document.querySelectorAll('[data-os]').forEach(b=>b.addEventListener('click',()=>showOS(b.dataset.os)));
+let DP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;$('#instBtn').hidden=false;$('#heroInstall').textContent='Installer l’appli'});
+async function install(e){if(!DP)return;e.preventDefault();DP.prompt();const r=await DP.userChoice;if(r.outcome==='accepted'){$('#instBtn').hidden=true}DP=null}
+$('#instBtn').addEventListener('click',install);$('#heroInstall').addEventListener('click',install);
+}
+</script>
+</body>
+</html>
