@@ -1116,7 +1116,7 @@ function applySet(){const D=DRAFT;S.pers=D.pers;S.budget=D.budget;S.bmode='week'
 const CFG={
  supabaseUrl:'https://ksrhuglkdzolvsidqudv.supabase.co',          // ex. 'https://abcd1234.supabase.co'
  supabaseAnonKey:'sb_publishable_WizgbTD2Oep73eKJ3NIr1A_ujOsq8pH',      // clé « anon public » de Supabase (pas la clé secrète !)
- providers:['email'],     // ajoute 'google' et/ou 'apple' une fois activés dans Supabase
+ providers:['google','email'],     // ajoute 'google' et/ou 'apple' une fois activés dans Supabase
  stripeMonthly:'https://buy.stripe.com/dRm5kD6xx4ji7sZcaR3Je00',        // lien de paiement Stripe 2,99 €/mois, ex. 'https://buy.stripe.com/xxx'
  stripeYearly:'https://buy.stripe.com/00wcN5f43g203cJ4Ip3Je01',         // lien de paiement Stripe 24,99 €/an
  stripePortal:'https://billing.stripe.com/p/login/dRm5kD6xx4ji7sZcaR3Je00'          // lien du portail client Stripe (gérer / résilier l'abonnement)
