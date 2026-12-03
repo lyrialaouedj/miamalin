@@ -1100,9 +1100,9 @@ const CFG={
  supabaseUrl:'',          // ex. 'https://abcd1234.supabase.co'
  supabaseAnonKey:'',      // clé « anon public » de Supabase (pas la clé secrète !)
  providers:['email'],     // ajoute 'google' et/ou 'apple' une fois activés dans Supabase
- stripeMonthly:'',        // lien de paiement Stripe 2,99 €/mois, ex. 'https://buy.stripe.com/xxx'
- stripeYearly:'',         // lien de paiement Stripe 24,99 €/an
- stripePortal:''          // lien du portail client Stripe (gérer / résilier l'abonnement)
+ stripeMonthly:'https://buy.stripe.com/dRm5kD6xx4ji7sZcaR3Je00',        // lien de paiement Stripe 2,99 €/mois, ex. 'https://buy.stripe.com/xxx'
+ stripeYearly:'https://buy.stripe.com/00wcN5f43g203cJ4Ip3Je01',         // lien de paiement Stripe 24,99 €/an
+ stripePortal:'https://billing.stripe.com/p/login/dRm5kD6xx4ji7sZcaR3Je00'          // lien du portail client Stripe (gérer / résilier l'abonnement)
 };
 const LIVE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);let SB=null;
 async function initAuth(){if(!LIVE)return;try{const m=await import('https://esm.sh/@supabase/supabase-js@2');SB=m.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);const {data}=await SB.auth.getSession();await setUser(data.session&&data.session.user);SB.auth.onAuthStateChange((_e,ses)=>{setUser(ses&&ses.user)})}catch(e){console.warn('Connexion indisponible',e)}}
