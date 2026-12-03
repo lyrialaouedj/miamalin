@@ -1087,7 +1087,7 @@ function setHTML(first){const D=DRAFT,ch=(k,v,l)=>'<button class="chip" data-set
  '<h4>Tu manges</h4><div class="chips">'+ch('diet','all','De tout')+ch('diet','vege','Végétarien')+ch('diet','vegan','Vegan')+ch('diet','noporc','Sans porc')+'</div>'+
  '<h4>Repas à prévoir</h4><div class="chips">'+ch('meals','all','Midi et soir')+ch('meals','soir','Le soir')+ch('meals','semsoir','Soirs en semaine')+(D.meals==='custom'?ch('meals','custom','Personnalisé'):'')+'</div>'+
  '<button class="btn pri wide" data-apply="1">'+(first?'Créer mon menu':'Appliquer et refaire le menu')+'</button>'+
- (first?'':'<button class="lnk" data-plus="1">'+(S.plus?'Miamalin+ actif (démo)':'Découvrir Miamalin+ : 574 recettes du monde')+'</button>')}
+ (first?'':'<p class="hint" style="text-align:center;margin-top:18px"><a href="'+LEGAL+'mentions-legales.html" target="_blank" rel="noopener">Mentions légales</a> · <a href="'+LEGAL+'cgv.html" target="_blank" rel="noopener">CGV</a> · <a href="'+LEGAL+'confidentialite.html" target="_blank" rel="noopener">Confidentialité</a></p>')+(first?'':'<button class="lnk" data-plus="1">'+(S.plus?'Miamalin+ actif (démo)':'Découvrir Miamalin+ : 574 recettes du monde')+'</button>')}
 function openSet(first){DRAFT={pers:S.pers,budget:+S.budget||60,store:S.store,diet:curDiet(),meals:curMeals(),first:!!first};ST='set';openSheet(setHTML(first))}
 function applySet(){const D=DRAFT;S.pers=D.pers;S.budget=D.budget;S.bmode='week';S.store=D.store;S.ex={};
  if(D.diet==='vege')S.q={f:0,m:0,p:0,vg:3,v:11};else if(D.diet==='vegan'){S.ex.vegan=true;S.q={f:0,m:0,p:0,vg:14,v:0}}else{S.q={f:2,m:2,p:2,vg:2,v:6};if(D.diet==='noporc')S.ex.porc=true}
@@ -1123,8 +1123,15 @@ function acctHTML(){const a=S.acct;if(!a)return '<button class="acct" data-login
 function subscribe(){if(!S.acct)return openLogin('plus');const link=OFFER==='y'?CFG.stripeYearly:CFG.stripeMonthly;
  if(link){location.href=link+(link.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(S.acct.email)+(S.acct.id?'&client_reference_id='+encodeURIComponent(S.acct.id):'');return}
  S.plus=true;save();closeSheet();all();toast('Miamalin+ activé (démo, aucun paiement)')}
-async function checkPaid(){const q=new URLSearchParams(location.search);if(!q.has('paye'))return;history.replaceState(null,'',location.pathname+location.hash);if(!SB){S.plus=true;save();all();toast('Paiement reçu, merci ! Miamalin+ est activé');return}toast('Paiement reçu, merci ! Activation de Miamalin+…');
- for(let i=0;i<6&&SB&&S.acct;i++){await new Promise(r=>setTimeout(r,2500));const {data}=await SB.from('profiles').select('plus').eq('id',S.acct.id).maybeSingle();if(data&&data.plus){S.plus=true;save();all();toast('Miamalin+ est activé !');return}}}
+const API=(/vercel\.app$|miamalin\./.test(location.hostname)?location.origin:'https://miamalin.vercel.app')+'/api/verify';
+async function verifySub(qs){try{const r=await fetch(API+'?'+qs,{cache:'no-store'});const j=await r.json();return {code:r.status,...j}}catch(e){return {code:0,ok:false}}}
+async function checkPaid(){const q=new URLSearchParams(location.search),sid=q.get('paye');
+ if(sid!==null){history.replaceState(null,'',location.pathname+location.hash);
+  if(!/^cs_/.test(sid)){toast('Merci ! Ton paiement est en cours de vérification.');return}
+  toast('Paiement reçu, merci ! Vérification…');const v=await verifySub('session_id='+encodeURIComponent(sid));
+  if(v.ok){S.plus=true;S.sub=v.sub;S.subChk=Date.now();save();all();toast('Miamalin+ est activé !')}
+  else toast(v.code===503?'Paiement reçu : l’activation sera faite très vite.':'Paiement non confirmé pour l’instant. Réessaie dans un instant.');return}
+ if(S.sub&&Date.now()-(S.subChk||0)>864e5){const v=await verifySub('sub='+encodeURIComponent(S.sub));if(v.code===200){S.subChk=Date.now();if(!v.ok&&S.plus){S.plus=false;S.plan=S.plan.map(id=>isPrem(id)?'':id);toast('Ton abonnement Miamalin+ est terminé.')}else if(v.ok)S.plus=true;save();all()}}}
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-login],[data-sso],[data-logout],[data-portal],[data-sub]');if(!t)return;const d=t.dataset;
  if(d.login)return openLogin();
  if(d.logout)return logout();
@@ -1136,13 +1143,14 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='logForm')return;e
  $('#logMsg').textContent=error?'Erreur : '+error.message:'C’est parti ! Ouvre l’e-mail envoyé à '+m+' et touche le lien pour te connecter.'});
 setTimeout(()=>{initAuth().then(checkPaid)},0);
 
+const LEGAL=(/vercel\.app$|miamalin\./.test(location.hostname)?'':'https://miamalin.vercel.app/');
 let OFFER='y';const NPREM=()=>REC.filter(r=>isPrem(r[0])).length;
 function plusHTML(){const n=NPREM(),y='✓',no='—',row=(a,f,p)=>'<tr><td>'+a+'</td><td class="'+(f===no?'n':'y')+'">'+f+'</td><td class="y">'+p+'</td></tr>';
  return '<div class="phero">'+CROWN+'<h2>Miamalin+</h2><p>Mange encore mieux, toujours au juste prix.</p></div>'+
  '<table class="ptab"><tr><th></th><th>Gratuit</th><th>Plus</th></tr>'+row('Menus au budget, liste de courses',y,y)+row('Comparateur de magasins, anti-gaspi, batch cooking',y,y)+row('Assistant Béa',y,y)+row('Recettes',(REC.length-n)+'',REC.length+'')+row('Programmes (Winter Arc, Summer Body, Sèche…)','3',PL.length+'')+'</table>'+
  (S.plus?'<p class="hint" style="margin-top:14px">Tu profites de Miamalin+. Merci de soutenir l’appli !</p><button class="btn wide" data-portal="1">Gérer mon abonnement</button>':
  '<div class="offers"><button class="offer" data-offer="y" aria-pressed="'+(OFFER==='y')+'"><span class="tg">−30 %</span><small>Annuel</small><b>24,99 €</b><small>soit 2,08 € / mois</small></button><button class="offer" data-offer="m" aria-pressed="'+(OFFER==='m')+'"><small>Mensuel</small><b>2,99 €</b><small>par mois</small></button></div>'+
- '<button class="btn wide gold" data-sub="1" style="margin-top:14px">Essayer 7 jours gratuitement</button><p class="hint" style="text-align:center">Puis '+(OFFER==='y'?'24,99 € par an':'2,99 € par mois')+', résiliable à tout moment.'+(S.acct?'':'<br>Tu créeras ton compte à l’étape suivante.')+'<br>'+(CFG.stripeYearly?'Paiement sécurisé par Stripe.':'Démo : aucun paiement.')+'</p>')}
+ '<button class="btn wide gold" data-sub="1" style="margin-top:14px">Essayer 7 jours gratuitement</button><p class="hint" style="text-align:center">Puis '+(OFFER==='y'?'24,99 € par an':'2,99 € par mois')+', résiliable à tout moment.'+(S.acct?'':'<br>Tu créeras ton compte à l’étape suivante.')+'<br>'+(CFG.stripeYearly?'Paiement sécurisé par Stripe. En t’abonnant, tu acceptes les <a href="'+LEGAL+'cgv.html" target="_blank" rel="noopener">CGV</a>.':'Démo : aucun paiement.')+'</p>')}
 function openPlus(){ST='plus';openSheet(head('Miamalin+')+plusHTML())}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-offer]');if(!t)return;OFFER=t.dataset.offer;$('#shBody').innerHTML=head('Miamalin+')+plusHTML()});
 function renderPromo(){const b=$('#promo');if(b)b.innerHTML=S.plus||(S.promoHide&&Date.now()-S.promoHide<3*864e5)?'':'<div class="promo"><button class="x" data-promox="1" aria-label="Masquer">×</button><span class="pt">'+CROWN+'Miamalin+ · 7 jours offerts</span><h3>'+NPREM()+' recettes du monde et 9 programmes en plus</h3><p>Winter Arc, Summer Body, Sèche, Jeûne 16:8… et des menus encore plus variés, pour 2,08 € par mois.</p><button class="btn" data-plus="1">Essayer gratuitement</button></div>';
