@@ -3,9 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Miamalin</title>
-<meta name="description" content="Miamalin : tes menus de la semaine, équilibrés et dans ton budget, avec la liste de courses prête pour ton magasin. Gratuit.">
+<title>Miamalin : menus équilibrés pas chers et liste de courses | Appli gratuite</title>
+<meta name="description" content="Bien manger avec un petit budget : Miamalin crée tes menus équilibrés de la semaine, ta liste de courses avec les prix comparés entre enseignes, des idées anti-gaspi et du batch cooking. Gratuit, pour étudiants et familles.">
 <meta name="theme-color" content="#ff5a36">
+<link rel="canonical" href="https://miamalin.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Miamalin">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://miamalin.vercel.app/">
+<meta property="og:title" content="Miamalin : menus équilibrés pas chers et liste de courses | Appli gratuite">
+<meta property="og:description" content="Bien manger avec un petit budget : Miamalin crée tes menus équilibrés de la semaine, ta liste de courses avec les prix comparés entre enseignes, des idées anti-gaspi et du batch cooking. Gratuit, pour étudiants et familles.">
+<meta property="og:image" content="https://miamalin.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Miamalin : Mange mieux. Paie moins.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Miamalin : menus équilibrés pas chers et liste de courses | Appli gratuite">
+<meta name="twitter:description" content="Bien manger avec un petit budget : Miamalin crée tes menus équilibrés de la semaine, ta liste de courses avec les prix comparés entre enseignes, des idées anti-gaspi et du batch cooking. Gratuit, pour étudiants et familles.">
+<meta name="twitter:image" content="https://miamalin.vercel.app/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Miamalin", "url": "https://miamalin.vercel.app/", "image": "https://miamalin.vercel.app/og-image.png", "description": "Bien manger avec un petit budget : Miamalin crée tes menus équilibrés de la semaine, ta liste de courses avec les prix comparés entre enseignes, des idées anti-gaspi et du batch cooking. Gratuit, pour étudiants et familles.", "applicationCategory": "HealthApplication", "applicationSubCategory": "Planification de repas", "operatingSystem": "Web, iOS, Android", "inLanguage": "fr-FR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Miamalin", "url": "https://miamalin.vercel.app/", "logo": "https://miamalin.vercel.app/icon-512.png"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "C’est vraiment gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Les menus, la liste de courses, le comparateur, l’anti-gaspi, le batch cooking, Béa et Glouglou sont gratuits, sans publicité. Miamalin+ est un abonnement facultatif qui débloque plus de recettes et de programmes."}}, {"@type": "Question", "name": "Les prix sont-ils exacts ?", "acceptedAnswer": {"@type": "Answer", "text": "Ce sont des estimations établies à partir de prix moyens et des écarts entre enseignes relevés en 2026. Le total réel varie selon ton magasin et les promotions, mais l’ordre de grandeur est fiable pour tenir ton budget."}}, {"@type": "Question", "name": "Faut-il créer un compte ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Tu peux tout utiliser sans compte : tes menus restent enregistrés sur ton téléphone. Un compte sert seulement à retrouver tes données sur un autre appareil et à gérer Miamalin+."}}, {"@type": "Question", "name": "Est-ce adapté si je suis un régime ou que je fais du sport ?", "acceptedAnswer": {"@type": "Answer", "text": "Miamalin propose des menus végétariens, vegan, sans porc ou pauvres en glucides, et des programmes comme Prise de masse ou Sèche. Ce sont des conseils généraux : en cas de maladie, de grossesse ou de trouble alimentaire, demande l’avis d’un médecin ou d’un diététicien."}}, {"@type": "Question", "name": "Pourquoi l’appli n’est pas sur l’App Store ?", "acceptedAnswer": {"@type": "Answer", "text": "Miamalin est une appli web installable : elle fonctionne sur iPhone, Android et ordinateur sans passer par un store, et se met à jour toute seule. Les versions App Store et Google Play viendront plus tard."}}, {"@type": "Question", "name": "Comment résilier Miamalin+ ?", "acceptedAnswer": {"@type": "Answer", "text": "Dans l’appli : Réglages, puis Mon compte, puis Gérer mon abonnement. La résiliation prend effet à la fin de la période en cours."}}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -155,13 +173,14 @@ footer .in div{margin-left:auto;display:flex;flex-wrap:wrap;gap:18px}
 </head>
 <body>
 <nav><div class="in">
- <a class="logo" href="#top"><img src="icon-192.png" alt="">Miamalin</a>
+ <a class="logo" href="#top"><img src="icon-192.png" alt="Logo Miamalin">Miamalin</a>
  <div class="links"><a href="#comment">Comment ça marche</a><a class="opt" href="#fonctions">Fonctionnalités</a><a href="#prix">Prix</a><a href="#installer">Installer</a><a class="opt" href="#faq">FAQ</a></div>
  <a class="btn b3" href="app.html">Ouvrir l’appli</a>
 </div></nav>
 
 <header class="hero band" id="top"><div class="in">
  <div class="left">
+  <p style="margin:0 0 10px;font-weight:700;font-size:15px;letter-spacing:.02em;color:#e0480f">L’appli de menus équilibrés pas chers</p>
   <h1>Mange mieux.<br>Paie moins.</h1>
   <p class="lead">Dis ton budget, Miamalin compose tes repas de la semaine, équilibrés, et te donne la liste de courses rangée dans l’ordre des rayons de ton magasin.</p>
   <div class="ctas"><a class="btn b1" href="#installer" id="heroInstall">Installer gratuitement</a><a class="btn b2" href="app.html">Essayer sans installer</a></div>
