@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laouedj Lyria — Portfolio BTS SIO SLAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Portfolio de Laouedj Lyria, étudiante en BTS SIO option SLAM en apprentissage à Lyon — profil hybride finance & informatique.">
+<style>
+/* VOICE   sobre et précis, comme une page produit Apple
+   IDEA    la page « À propos » d'un produit : beaucoup d'air, une phrase forte par section
+   PICTURE une fenêtre de code macOS, avec mes outils en orbite autour
+   COLOUR  blanc et gris #f5f5f7 en bandes, encre #1d1d1f, violet système Apple
+   TYPE    SF Pro (police système Apple), Inter en secours
+   LAYOUT  titre à gauche, fenêtre à droite ; sur téléphone tout s'empile */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;
+  transition:background .5s,color .5s;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--violet-2);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--grad);border-radius:10px}
+
+/* ===== Header ===== */
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(13,7,24,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);transition:background .4s,box-shadow .4s;
+}
+:root[data-theme="light"] header{background:rgba(247,242,255,.75)}
+header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.header-inner{max-width:1480px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.monogram{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#fff;
+  background:var(--grad);box-shadow:var(--glow);position:relative;overflow:hidden;
+}
+.monogram::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.5s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.brand-text h1{font-size:1.15rem;line-height:1.1;letter-spacing:.3px}
+.brand-text .badge{display:inline-block;margin-top:4px;font-size:.7rem;font-weight:700;letter-spacing:1.5px;padding:2px 10px;border-radius:30px;
+  background:rgba(168,85,247,.15);border:1px solid var(--border-strong);color:var(--violet-3)}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{position:relative;white-space:nowrap;padding:8px 10px;font-size:.9rem;color:var(--muted);border-radius:10px;transition:color .3s,background .3s}
+nav.main a:hover,nav.main a.active{color:var(--text);background:rgba(168,85,247,.12)}
+nav.main a.active::after{content:"";position:absolute;left:50%;bottom:2px;width:18px;height:3px;border-radius:3px;background:var(--grad);transform:translateX(-50%)}
+
+.search{position:relative;width:190px;flex-shrink:0}
+.search input{
+  width:100%;padding:10px 60px 10px 40px;border-radius:14px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);font-size:.9rem;outline:none;transition:border .3s,box-shadow .3s,width .3s;
+}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--violet-2);box-shadow:0 0 0 4px rgba(168,85,247,.2)}
+.search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--violet-3)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.7rem;padding:2px 6px;border-radius:6px;border:1px solid var(--border);color:var(--muted);font-family:inherit}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;min-width:300px;max-height:360px;overflow:auto;
+  background:var(--card-solid);border:1px solid var(--border-strong);border-radius:16px;padding:8px;display:none;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.results.open{display:block;animation:drop .25s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.results a{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;font-size:.88rem}
+.results a:hover,.results a.sel{background:rgba(168,85,247,.15)}
+.results small{display:block;color:var(--muted);font-size:.75rem}
+.results .tag{font-size:.65rem;padding:2px 8px;border-radius:20px;background:var(--grad);color:#fff;white-space:nowrap;margin-top:2px}
+.results .empty{padding:14px;color:var(--muted);text-align:center;font-size:.85rem}
+mark{background:rgba(232,121,249,.35);color:inherit;border-radius:3px;padding:0 2px}
+
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);
+  display:grid;place-items:center;cursor:pointer;transition:transform .3s,border .3s;flex-shrink:0}
+.icon-btn:hover{transform:rotate(15deg) scale(1.05);border-color:var(--violet-2)}
+.icon-btn svg{width:20px;height:20px}
+.burger{display:none}
+
+/* ===== Layout ===== */
+main{max-width:1240px;margin:auto;padding:0 24px}
+section{padding:90px 0 40px}
+.section-box{
+  background:var(--card);border:1px solid var(--border);border-radius:28px;padding:48px;position:relative;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.section-box::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:var(--grad);opacity:.35;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.section-head{display:flex;align-items:center;gap:16px;margin-bottom:36px}
+.section-head .num{font-family:Consolas,monospace;color:var(--violet-3);font-size:.95rem}
+.section-head h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.section-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--border-strong),transparent)}
+.section-head .h-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(168,85,247,.15);color:var(--violet-3);border:1px solid var(--border);flex-shrink:0}
+.section-head .h-ico svg{width:22px;height:22px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 200%;animation:gradMove 5s ease infinite}
+@keyframes gradMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+
+/* ===== Hero ===== */
+.hero{min-height:calc(100vh - 77px);display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;padding-top:40px}
+.hello{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:30px;border:1px solid var(--border-strong);background:rgba(168,85,247,.1);font-size:.85rem;color:var(--violet-3)}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.7);animation:ping 1.6s infinite;flex-shrink:0}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero h2{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin:20px 0 14px;font-weight:800}
+.typing{font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--muted);min-height:2em;font-family:Consolas,monospace}
+.typing .caret{display:inline-block;width:3px;height:1.1em;background:var(--violet-2);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--muted);max-width:580px;margin:18px 0 30px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:14px;font-weight:600;cursor:pointer;border:none;font-size:.95rem;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(168,85,247,.55)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border-strong)}
+.btn-ghost:hover{background:rgba(168,85,247,.12);transform:translateY(-3px)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+.stat b{display:block;font-size:2rem;font-weight:800}
+.stat span{color:var(--muted);font-size:.85rem}
+
+.avatar-wrap{position:relative;width:min(360px,80vw);aspect-ratio:1;margin:auto}
+.avatar-ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#6366f1,#a855f7,#e879f9,#6366f1);animation:spin 6s linear infinite;filter:blur(2px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#3b1d6e,#140a26 70%);display:grid;place-items:center;overflow:hidden}
+.avatar span{font-size:6rem;font-weight:800;letter-spacing:-4px}
+.avatar .core{width:62%;height:62%}
+.avatar .ln{stroke-dasharray:80;stroke-dashoffset:80;animation:type 6s ease infinite}
+.avatar .ln:nth-child(2){animation-delay:.3s}.avatar .ln:nth-child(3){animation-delay:.6s}.avatar .ln:nth-child(4){animation-delay:.9s}
+.avatar .ln:nth-child(5){animation-delay:1.2s}.avatar .ln:nth-child(6){animation-delay:1.5s}.avatar .ln:nth-child(7){animation-delay:1.8s}
+@keyframes type{0%{stroke-dashoffset:80}20%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:80}}
+.avatar .cursor{animation:blink 1s steps(1) infinite}
+.orbit{position:absolute;width:58px;height:58px;border-radius:16px;background:var(--card-solid);border:1px solid var(--border-strong);display:grid;place-items:center;font-size:.72rem;font-weight:700;box-shadow:var(--glow);animation:bob 4s ease-in-out infinite;text-align:center}
+.orbit.o1{top:4%;right:2%}
+.orbit.o2{bottom:10%;left:-4%;animation-delay:-1s}
+.orbit.o3{top:44%;right:-8%;animation-delay:-2s}
+.orbit.o4{top:8%;left:2%;animation-delay:-3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.scroll-ind{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:26px;height:42px;border:2px solid var(--border-strong);border-radius:20px}
+.scroll-ind::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;border-radius:4px;background:var(--violet-3);transform:translateX(-50%);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translate(-50%,14px);opacity:0}}
+.hero-section{position:relative}
+
+/* ===== À propos ===== */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about-grid p{color:var(--muted);margin-bottom:14px}
+.about-grid h3{margin-bottom:18px}
+.info-list{display:grid;gap:12px;margin:20px 0 28px}
+.info-list div{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:rgba(168,85,247,.07);border:1px solid var(--border)}
+.info-list svg{width:18px;height:18px;color:var(--violet-3);flex-shrink:0}
+.hybrid{display:flex;align-items:center;justify-content:center;gap:14px;padding:18px;border-radius:16px;border:1px dashed var(--border-strong);margin-bottom:24px;font-weight:700}
+.hybrid .pill{padding:8px 16px;border-radius:30px;background:rgba(168,85,247,.12);border:1px solid var(--border)}
+.hybrid .plus{font-size:1.4rem}
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--violet-2),transparent)}
+.tl-item{position:relative;margin-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:-28px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--violet-2);box-shadow:0 0 12px var(--violet-2)}
+.tl-item .date{font-size:.78rem;color:var(--violet-3);font-family:Consolas,monospace}
+.tl-item h4{margin:2px 0}
+.tl-item p{color:var(--muted);font-size:.9rem;margin:0}
+
+/* ===== Compétences ===== */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.skill-card{padding:26px;border-radius:var(--radius);background:rgba(168,85,247,.06);border:1px solid var(--border);transition:transform .4s,border .4s}
+.skill-card:hover{transform:translateY(-6px);border-color:var(--border-strong)}
+.skill-card h3{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:1.05rem}
+.skill-card h3 svg{width:22px;height:22px;color:var(--violet-3)}
+.skill-card .note{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.bar{margin-bottom:14px}
+.bar-top{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:6px}
+.bar-top span:last-child{color:var(--violet-3);font-family:Consolas,monospace}
+.bar-track{height:8px;border-radius:8px;background:rgba(168,85,247,.12);overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:8px;background:var(--grad);position:relative;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.bar-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:shimmer 2s infinite}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:6px 12px;border-radius:30px;font-size:.8rem;border:1px solid var(--border);background:var(--card);transition:all .3s;cursor:default}
+.tags span:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-2px)}
+.tags span.learning{border-style:dashed}
+.blocs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.bloc{padding:22px;border-radius:var(--radius);border:1px dashed var(--border-strong);text-align:center}
+.bloc .b-num{font-size:2.2rem;font-weight:800}
+.bloc p{color:var(--muted);font-size:.88rem}
+
+/* ===== Projets ===== */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.filter{padding:9px 18px;border-radius:30px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-size:.88rem;transition:all .3s}
+.filter:hover{color:var(--text);border-color:var(--border-strong)}
+.filter.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+.project{border-radius:var(--radius);overflow:hidden;background:var(--card-solid);border:1px solid var(--border);transition:transform .2s,box-shadow .4s,opacity .4s;transform-style:preserve-3d;will-change:transform}
+.project:hover{box-shadow:0 25px 50px rgba(124,58,237,.3)}
+.project.hidden{display:none}
+.project.featured{grid-column:1/-1;display:grid;grid-template-columns:.9fr 1.1fr}
+.project.featured.hidden{display:none}
+.project.featured .p-thumb{height:auto;min-height:240px}
+.p-thumb{height:170px;position:relative;display:grid;place-items:center;overflow:hidden}
+.p-thumb svg.big{width:64px;height:64px;color:#fff;opacity:.95;transition:transform .5s;z-index:1}
+.project:hover .p-thumb svg.big{transform:scale(1.2) rotate(-6deg)}
+.p-thumb::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.15) 1px,transparent 1px);background-size:16px 16px}
+.th1{background:linear-gradient(135deg,#6366f1,#a855f7)}
+.th2{background:linear-gradient(135deg,#a855f7,#e879f9)}
+.th3{background:linear-gradient(135deg,#4c1d95,#7c3aed)}
+.th4{background:linear-gradient(135deg,#c026d3,#6366f1)}
+.p-cat{position:absolute;top:14px;left:14px;padding:4px 10px;border-radius:20px;font-size:.72rem;background:rgba(0,0,0,.35);color:#fff;backdrop-filter:blur(6px);z-index:1}
+.p-star{position:absolute;top:14px;right:14px;padding:4px 10px;border-radius:20px;font-size:.72rem;background:#fff;color:#7c3aed;font-weight:700;z-index:1}
+.p-body{padding:22px}
+.p-body h3{margin-bottom:6px}
+.p-body p{color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.p-body ul{list-style:none;display:grid;gap:6px;margin-bottom:16px}
+.p-body li{position:relative;padding-left:22px;font-size:.88rem;color:var(--muted)}
+.p-body li::before{content:"▹";position:absolute;left:0;color:var(--violet-2)}
+.p-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.p-stack span{font-size:.72rem;padding:3px 9px;border-radius:6px;background:rgba(168,85,247,.14);color:var(--violet-3);font-family:Consolas,monospace}
+.p-links{display:flex;gap:16px;font-size:.86rem;flex-wrap:wrap}
+.p-links a,.p-links span{display:inline-flex;align-items:center;gap:6px;color:var(--violet-3);transition:gap .3s}
+.p-links a:hover{gap:10px}
+.p-links svg{width:16px;height:16px}
+
+/* ===== Expériences ===== */
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.exp{padding:28px;border-radius:var(--radius);border:1px solid var(--border);background:rgba(168,85,247,.05);position:relative;overflow:hidden;transition:transform .4s,border .4s}
+.exp:hover{transform:translateY(-6px);border-color:var(--border-strong)}
+.exp::after{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--grad)}
+.exp .date{font-size:.8rem;color:var(--violet-3);font-family:Consolas,monospace}
+.exp .now{display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:.7rem;padding:2px 8px;border-radius:20px;background:rgba(34,197,94,.15);color:#22c55e;font-family:inherit}
+.exp h3{margin:6px 0 2px}
+.exp .where{color:var(--muted);font-size:.9rem;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.exp .where svg{width:15px;height:15px;flex-shrink:0}
+.exp ul{list-style:none;display:grid;gap:8px}
+.exp li{position:relative;padding-left:22px;font-size:.9rem;color:var(--muted)}
+.exp li::before{content:"▹";position:absolute;left:0;color:var(--violet-2)}
+
+/* ===== Recommandation ===== */
+.quote{position:relative;padding:40px 40px 32px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(232,121,249,.1));border:1px solid var(--border-strong)}
+.quote .qmark{position:absolute;top:-10px;left:28px;font-size:6rem;line-height:1;font-family:Georgia,serif}
+.quote p{font-size:1.08rem;font-style:italic;margin-bottom:14px}
+.quote .author{display:flex;align-items:center;gap:14px;margin-top:22px;font-style:normal}
+.quote .author .av{width:50px;height:50px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:700}
+.quote .author small{display:block;color:var(--muted)}
+.qualities{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.qualities span{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:30px;border:1px solid var(--border);font-size:.85rem;background:var(--card)}
+.qualities svg{width:16px;height:16px;color:#22c55e}
+
+/* ===== Veille ===== */
+.veille-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.veille-card{padding:24px;border-radius:var(--radius);border:1px solid var(--border);background:var(--card);transition:transform .4s,border .4s}
+.veille-card:hover{transform:translateY(-6px) scale(1.01);border-color:var(--violet-2)}
+.veille-card .v-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--grad);color:#fff;margin-bottom:14px}
+.veille-card .v-ico svg{width:24px;height:24px}
+.veille-card p{color:var(--muted);font-size:.9rem}
+.veille-main{padding:30px;border-radius:var(--radius);margin-bottom:24px;background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(232,121,249,.12));border:1px solid var(--border-strong)}
+.veille-main h3{font-size:1.4rem;margin-bottom:8px}
+.veille-main p{color:var(--muted)}
+
+/* ===== Contact ===== */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.contact-links{display:grid;gap:14px}
+.c-link{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1px solid var(--border);transition:all .3s;word-break:break-all}
+.c-link:hover{background:rgba(168,85,247,.12);border-color:var(--violet-2);transform:translateX(6px)}
+.c-link .c-ico{width:44px;height:44px;border-radius:12px;background:var(--grad);display:grid;place-items:center;color:#fff;flex-shrink:0}
+.c-link .c-ico svg{width:20px;height:20px}
+.c-link small{display:block;color:var(--muted)}
+form{display:grid;gap:16px}
+.field{position:relative}
+.field input,.field textarea{width:100%;padding:18px 16px 8px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.95rem;font-family:inherit;outline:none;transition:border .3s,box-shadow .3s;resize:vertical}
+.field textarea{min-height:140px}
+.field label{position:absolute;left:16px;top:14px;color:var(--muted);font-size:.95rem;pointer-events:none;transition:all .25s}
+.field input:focus,.field textarea:focus{border-color:var(--violet-2);box-shadow:0 0 0 4px rgba(168,85,247,.18)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,
+.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{top:4px;font-size:.72rem;color:var(--violet-3)}
+
+/* ===== Footer ===== */
+footer{margin-top:80px;border-top:1px solid var(--border);padding:34px 24px;text-align:center;color:var(--muted);font-size:.88rem}
+footer .heart{color:var(--pink);display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.3)}}
+
+/* ===== Divers ===== */
+#toTop{position:fixed;right:24px;bottom:24px;width:50px;height:50px;border-radius:50%;border:none;background:var(--grad);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--glow);opacity:0;transform:translateY(20px);transition:all .4s;z-index:900}
+#toTop.show{opacity:1;transform:none}
+#toTop svg{width:22px;height:22px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,120px);padding:14px 22px;border-radius:14px;background:var(--card-solid);border:1px solid var(--violet-2);box-shadow:var(--glow);z-index:2000;transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;gap:10px}
+.toast.show{transform:translate(-50%,0)}
+.toast svg{width:20px;height:20px;color:#22c55e}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px var(--violet-2),0 0 50px rgba(168,85,247,.6)}}
+
+
+/* ===== Niveaux ===== */
+.lvl-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin:-14px 0 28px;font-size:.82rem;color:var(--muted)}
+.lvl-legend span{display:inline-flex;align-items:center;gap:8px}
+.dotl{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dotl.m{background:#e879f9}.dotl.o{background:#a855f7}.dotl.a{background:transparent;border:2px dashed #a855f7}
+.bar-top{gap:12px;align-items:flex-start}
+.bar-top .lvl{white-space:nowrap;flex-shrink:0;font-family:inherit!important;font-size:.75rem;font-weight:700;padding:1px 9px;border-radius:20px}
+.lvl-m{background:rgba(232,121,249,.15);color:#f0abfc!important}
+.lvl-o{background:rgba(168,85,247,.15);color:var(--violet-3)!important}
+:root[data-theme="light"] .lvl-m{color:#a21caf!important}:root[data-theme="light"] .lvl-o{color:#7c3aed!important}
+
+/* ===== Synthèse ===== */
+.syn-intro{color:var(--muted);margin:-14px 0 24px;max-width:760px}
+.syn-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--border)}
+table.syn{width:100%;min-width:720px;border-collapse:collapse;font-size:.9rem}
+.syn th,.syn td{padding:14px 10px;text-align:center;border-bottom:1px solid var(--border)}
+.syn thead th{font-size:.78rem;letter-spacing:.06em;color:var(--violet-3);background:rgba(168,85,247,.08);cursor:help}
+.syn .real{text-align:left;padding-left:18px}
+.syn td.real strong{display:block}
+.syn td.real small{color:var(--muted);font-size:.78rem}
+.syn tbody tr{cursor:pointer;transition:background .25s}
+.syn tbody tr:hover,.syn tbody tr:focus{background:rgba(168,85,247,.1);outline:none}
+.syn tbody tr:last-child td{border-bottom:none}
+.chk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;font-size:.85rem;box-shadow:0 4px 14px rgba(168,85,247,.4)}
+.nochk{color:var(--border-strong)}
+.syn td.go svg{width:18px;height:18px;color:var(--violet-3);transition:transform .3s}
+.syn tbody tr:hover td.go svg{transform:translateX(4px)}
+.syn-legend{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px;margin-top:20px;font-size:.84rem;color:var(--muted)}
+.syn-legend b{color:var(--violet-3);margin-right:6px}
+
+/* ===== Bouton détail ===== */
+.p-more{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:30px;border:1px solid var(--border-strong);background:transparent;color:var(--text);font-size:.82rem;cursor:pointer;transition:all .3s}
+.p-more svg{width:14px;height:14px;transition:transform .3s}
+.p-more:hover{background:var(--grad);border-color:transparent;color:#fff}
+.p-more:hover svg{transform:translateX(3px)}
+
+/* ===== Fenêtres ===== */
+.overlay{position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,4,18,.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.overlay.open{display:flex;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{position:relative;width:min(780px,100%);max-height:88vh;overflow:auto;background:var(--card-solid);border:1px solid var(--border-strong);border-radius:24px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.m-close,.t-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:1rem;transition:all .3s}
+.m-close:hover,.t-close:hover{background:var(--grad);color:#fff;transform:rotate(90deg)}
+.m-head{padding-right:40px;margin-bottom:22px}
+.m-head .m-place{display:inline-block;font-size:.78rem;padding:3px 12px;border-radius:20px;background:rgba(168,85,247,.15);color:var(--violet-3);margin-bottom:10px}
+.m-head h3{font-size:1.6rem;line-height:1.2}
+.m-sec{margin-bottom:22px}
+.m-sec h4{display:flex;align-items:center;gap:8px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet-3);margin-bottom:8px}
+.m-sec p{color:var(--muted)}
+.m-steps{list-style:none;counter-reset:st;display:grid;gap:10px}
+.m-steps li{counter-increment:st;position:relative;padding:10px 14px 10px 50px;border-radius:12px;background:rgba(168,85,247,.07);border:1px solid var(--border);color:var(--muted);font-size:.92rem}
+.m-steps li::before{content:counter(st);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.m-chips{display:flex;flex-wrap:wrap;gap:8px}
+.m-chips span{padding:5px 12px;border-radius:20px;font-size:.8rem;border:1px solid var(--border);background:var(--card)}
+.m-chips.comp span{border-color:transparent;background:var(--grad);color:#fff}
+.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ===== Articles ===== */
+.art-title{margin:36px 0 18px;font-size:1.2rem}
+.articles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.article{display:flex;flex-direction:column;padding:24px;border-radius:var(--radius);border:1px solid var(--border);background:rgba(168,85,247,.05);transition:transform .4s,border .4s}
+.article:hover{transform:translateY(-6px);border-color:var(--violet-2)}
+.art-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:.75rem}
+.art-date{padding:3px 10px;border-radius:20px;background:var(--grad);color:#fff;font-weight:600}
+.art-src{padding:3px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted)}
+.article h4{margin-bottom:10px;line-height:1.35}
+.article p{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.article .take{padding:10px 12px;border-left:3px solid var(--violet-2);background:rgba(168,85,247,.08);border-radius:0 10px 10px 0;color:var(--text)}
+.art-link{margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:var(--violet-3);font-size:.86rem;font-weight:600;transition:gap .3s}
+.art-link:hover{gap:10px}.art-link svg{width:15px;height:15px}
+
+/* ===== Terminal secret ===== */
+.secret-term{position:relative;width:min(760px,100%);height:min(520px,82vh);display:flex;flex-direction:column;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+.secret-term .term-bar{position:relative}
+.secret-term .t-close{top:5px;right:8px;width:28px;height:28px;font-size:.8rem}
+.t-out{flex:1;overflow:auto;padding:16px 18px 6px;font-size:.88rem;line-height:1.65;color:#d8c8ff;white-space:pre-wrap;font-family:Consolas,"Courier New",monospace}
+.t-out .ok{color:#4ade80}.t-out .pr{color:#e879f9}.t-out .err{color:#fb7185}.t-out .dim{color:#9d8bc4}
+.t-line{display:flex;gap:10px;align-items:center;padding:10px 18px 16px;font-family:Consolas,"Courier New",monospace;font-size:.88rem}
+.t-line .pr{color:#e879f9;white-space:nowrap}
+.t-line input{flex:1;background:transparent;border:none;outline:none;color:#fff;font:inherit;caret-color:#e879f9}
+#matrix{position:fixed;inset:0;z-index:1400;pointer-events:none}
+
+.mob-comps{display:none}
+@media (max-width:640px){table.syn{min-width:0}.syn thead th:not(.real),.syn td:not(.real){display:none}.mob-comps{display:flex;gap:6px;margin-top:8px}.mob-comps i{font-style:normal;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--grad);color:#fff}}
+footer .hint{margin-top:6px;font-size:.75rem;opacity:.55}
+.lang-btn{font-weight:800;font-size:.78rem;letter-spacing:.05em}
+@media (max-width:640px){.modal-box{padding:26px 20px}.m-grid{grid-template-columns:1fr}.m-head h3{font-size:1.3rem}.p-more{margin-left:0}}
+
+/* ===== Responsive ===== */
+@media (max-width:1400px){
+  nav.main{position:fixed;top:77px;right:0;left:0;flex-direction:column;background:var(--card-solid);padding:16px;border-bottom:1px solid var(--border);transform:translateY(-130%);transition:transform .4s;margin:0}
+  nav.main.open{transform:none}
+  .burger{display:grid}
+  .search{margin-left:auto}
+  .search{width:200px}
+}
+@media (max-width:860px){
+  .hero,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .project.featured{grid-template-columns:1fr}
+  .project.featured .p-thumb{min-height:170px}
+  .hero{padding-top:30px}
+  .avatar-wrap{width:260px}
+  .blocs{grid-template-columns:1fr}
+  .section-box{padding:28px 20px}
+  .quote{padding:36px 22px 26px}
+  .scroll-ind{display:none}
+}
+@media (max-width:640px){
+  .header-inner{flex-wrap:wrap;padding:12px 16px}
+  .search{order:5;width:100%;margin-left:0}
+  .header-inner{gap:10px}
+  .lang-btn{margin-left:auto}
+  .results{min-width:0}
+  main{padding:0 16px}
+  .brand-text h1{font-size:1rem}
+  nav.main{top:130px}
+  .projects{grid-template-columns:1fr}
+  .stats{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== Style Apple ===== */
+:root{color-scheme:light;--bg:#fff;--bg-2:#f5f5f7;--tile-a:#f5f5f7;--tile-b:#fff;--orb:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--hair:rgba(0,0,0,.08);--accent:#8e3fd6;--hdr:rgba(255,255,255,.78);--win:#fff;--winbar:#f3f3f5;--k:#ad3da4;--t:#6c36a9;--s:#c41a16;--p:#c7c7cc;--ok:#248a3d;
+  --accent-soft:color-mix(in srgb,var(--accent) 12%,transparent);--sec:var(--bg);--tile:var(--tile-a);
+  --text:var(--ink);--card:var(--tile);--card-solid:var(--bg);--border:var(--hair);--border-strong:var(--line);--violet-1:var(--accent);--violet-2:var(--accent);--violet-3:var(--accent);--pink:var(--accent);--indigo:var(--accent);--glow:none;--grad:var(--accent);--radius:22px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--bg-2:#161617;--tile-a:#1d1d1f;--tile-b:#262628;--orb:#2c2c2e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#48484a;--hair:rgba(255,255,255,.1);--accent:#bf5af2;--hdr:rgba(22,22,23,.78);--win:#1e1e1e;--winbar:#2c2c2e;--k:#fc5fa3;--t:#d0a8ff;--s:#ff8170;--p:#5a5a5e;--ok:#30d158}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--bg-2:#161617;--tile-a:#1d1d1f;--tile-b:#262628;--orb:#2c2c2e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#48484a;--hair:rgba(255,255,255,.1);--accent:#bf5af2;--hdr:rgba(22,22,23,.78);--win:#1e1e1e;--winbar:#2c2c2e;--k:#fc5fa3;--t:#d0a8ff;--s:#ff8170;--p:#5a5a5e;--ok:#30d158}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.47;letter-spacing:-.011em;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;transition:none}
+::selection{background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--ink)}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--line)}
+.scroll-ind,.section-head .num,.section-head .line,.section-head .h-ico,.monogram::after,.typing .caret,.bar-fill::after,.p-thumb::before,.ripple,.search kbd,.quote .qmark{display:none!important}
+
+/* En-tête */
+header,:root[data-theme="light"] header{background:var(--hdr);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--hair)}
+header.scrolled{box-shadow:none}
+.header-inner{max-width:1180px;padding:10px 22px;gap:14px}
+.monogram{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:.8rem;box-shadow:none}
+.brand-text h1{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.brand-text .badge{background:none;border:0;padding:0;margin:0;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:0}
+nav.main{gap:2px}
+nav.main a,nav.main a:hover,nav.main a.active{font-size:13px;color:var(--ink);padding:6px 9px;border-radius:0;background:none}
+nav.main a{opacity:.7;transition:opacity .2s}
+nav.main a:hover,nav.main a.active{opacity:1}
+nav.main a.active::after{display:none}
+.search{width:180px}
+.search input{padding:8px 12px 8px 33px;border:0;border-radius:10px;background:var(--hair);font-size:14px;color:var(--ink)}
+.search input:focus{background:var(--bg);box-shadow:0 0 0 3px var(--accent-soft),0 0 0 1px var(--accent)}
+.search input::placeholder{color:var(--muted)}
+.search .ico{color:var(--muted);width:15px;height:15px;left:11px}
+.results{background:var(--bg);border:1px solid var(--hair);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.16)}
+.results a:hover,.results a.sel{background:var(--tile-a)}
+.results .tag{background:var(--accent-soft);color:var(--accent)}
+mark{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.icon-btn{width:34px;height:34px;border:0;border-radius:50%;background:none;color:var(--ink)}
+.icon-btn:hover{transform:none;background:var(--hair)}
+.icon-btn svg{width:18px;height:18px}
+.lang-btn{font-size:12px;font-weight:600}
+@media (max-width:1400px){nav.main{background:var(--bg);border-bottom:1px solid var(--hair);padding:8px 22px 18px;gap:0}nav.main a,nav.main a:hover,nav.main a.active{font-size:17px;padding:11px 0;border-bottom:1px solid var(--hair)}}
+
+/* Mise en page */
+main{max-width:1180px;padding:0 22px}
+section{padding:110px 0;--sec:var(--bg);--tile:var(--tile-a)}
+#apropos,#projets,#experiences,#veille{--sec:var(--bg-2);--tile:var(--tile-b);background:var(--sec);box-shadow:0 0 0 100vmax var(--sec);clip-path:inset(0 -100vmax)}
+.section-box{background:none;border:0;border-radius:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.section-box::before{display:none}
+.section-head{margin-bottom:48px}
+.section-head h2{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.grad-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent);-webkit-text-fill-color:currentColor;animation:none}
+.reveal{transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+
+/* Accueil */
+.hero-section{padding:40px 0 90px}
+.hero{min-height:calc(100vh - 56px);grid-template-columns:1.1fr .9fr;gap:40px;padding-top:10px}
+.hello{background:var(--tile-a);border:0;color:var(--muted);font-size:13px;padding:6px 14px}
+.dot{animation:none;box-shadow:none;background:#30d158}
+.hero h2{font-size:clamp(2.8rem,7vw,5.4rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;margin:22px 0 16px}
+.typing{font-family:inherit;font-size:clamp(1.25rem,2.6vw,1.75rem);font-weight:600;color:var(--ink);letter-spacing:-.02em;min-height:1.4em}
+#typed{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+#typed.in{opacity:1;transform:none}
+.hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);line-height:1.5;max-width:34em}
+.hero p.lead strong{color:var(--ink);font-weight:600}
+.btn{border-radius:980px;padding:12px 24px;font-size:17px;font-weight:500;gap:8px;transition:background .2s}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:none}
+.btn-primary:hover{transform:none;box-shadow:none;background:color-mix(in srgb,var(--accent) 86%,#000)}
+.btn-ghost{border:1px solid var(--accent);color:var(--accent);background:none}
+.btn-ghost:hover{transform:none;background:var(--accent-soft)}
+.stats{gap:48px;margin-top:56px;padding-top:28px;border-top:1px solid var(--hair)}
+.stat b{font-size:clamp(2rem,4vw,2.8rem);font-weight:700;letter-spacing:-.04em;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+.avatar-wrap{width:min(440px,86vw)}
+.avatar-ring{inset:5%;background:none;border:1px solid var(--line);border-radius:50%;animation:none;filter:none}
+.avatar{inset:0;background:none;border-radius:0;overflow:visible}
+.avatar .core{width:86%;height:auto}
+.core .win{fill:var(--win);stroke:var(--hair)}
+.core .winbar{fill:var(--winbar)}
+.core .winline{stroke:var(--hair);stroke-width:1}
+.core .k{stroke:var(--k)}.core .t{stroke:var(--t)}.core .s{stroke:var(--s)}.core .p{stroke:var(--p)}
+.core .cur{fill:var(--accent)}
+.avatar .ln{animation-duration:7s}
+.orbit{width:68px;height:68px;border:0;border-radius:18px;background:var(--orb);color:var(--ink);font-size:13px;font-weight:600;line-height:1.2;box-shadow:0 8px 22px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.06);animation:drift 6s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* À propos */
+.about-grid{gap:56px}
+.about-grid p{color:var(--muted);font-size:17px}
+.about-grid p strong{color:var(--ink);font-weight:600}
+.about-grid h3{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.hybrid{border:0;background:var(--tile);border-radius:22px;padding:22px;font-weight:600}
+.hybrid .pill{background:var(--sec);border:0;padding:8px 18px}
+.info-list div{background:var(--tile);border:0;border-radius:14px;padding:14px 18px}
+.info-list svg{color:var(--accent)}
+.timeline::before{background:var(--line);width:1px;left:7px}
+.tl-item::before{width:11px;height:11px;left:-28px;top:7px;border:0;background:var(--accent);box-shadow:0 0 0 4px var(--sec)}
+.tl-item .date{font-family:inherit;color:var(--muted);font-size:13px;font-weight:500}
+.tl-item h4{font-size:19px;font-weight:600}
+
+/* Compétences */
+.lvl-legend{margin:-24px 0 32px;font-size:14px}
+.dotl.m{background:var(--accent)}.dotl.o{background:color-mix(in srgb,var(--accent) 40%,transparent)}.dotl.a{border-color:var(--accent)}
+.skill-card{background:var(--tile);border:0;border-radius:22px;padding:30px}
+.skill-card:hover{transform:none;border-color:transparent}
+.skill-card h3{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.skill-card h3 svg{color:var(--accent)}
+.bar-track{height:6px;background:var(--hair)}
+.bar-fill{background:var(--accent)}
+.lvl-m,.lvl-o,:root[data-theme="light"] .lvl-m,:root[data-theme="light"] .lvl-o{background:none!important;padding:0!important}
+.lvl-m,:root[data-theme="light"] .lvl-m{color:var(--accent)!important}
+.lvl-o,:root[data-theme="light"] .lvl-o{color:var(--muted)!important}
+.tags span{background:var(--sec);border:0;font-size:14px;padding:7px 14px}
+.tags span:hover{background:var(--sec);color:var(--ink);transform:none}
+.tags span.learning{border:1px dashed var(--line)}
+.bloc{border:0;background:var(--tile);border-radius:22px;padding:28px;text-align:left}
+.bloc .b-num{font-size:2.4rem;letter-spacing:-.04em}
+
+/* Projets */
+.filter{border:0;background:var(--tile);color:var(--ink);font-size:14px;padding:9px 18px}
+.filter:hover{color:var(--ink)}
+.filter.active{background:var(--ink);color:var(--bg);box-shadow:none}
+.project{background:var(--tile);border:0;border-radius:26px;transition:none}
+.project:hover{box-shadow:none}
+.th1,.th2,.th3,.th4{background:color-mix(in srgb,var(--accent) 9%,var(--tile))}
+.p-thumb svg.big{color:var(--accent);width:56px;height:56px}
+.project:hover .p-thumb svg.big{transform:none}
+.p-cat{background:var(--sec);color:var(--ink);backdrop-filter:none;font-weight:500}
+.p-star{background:var(--accent);color:#fff}
+.p-body{padding:28px}
+.p-body h3{font-size:24px;font-weight:700;letter-spacing:-.025em}
+.p-body p,.p-body li{color:var(--muted)}
+.p-body li strong{color:var(--ink)}
+.p-body li::before,.exp li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent);top:.62em}
+.p-stack span{background:var(--sec);color:var(--muted);font-family:inherit;font-size:12px;border-radius:20px;padding:4px 10px}
+.p-links a{color:var(--accent)}
+.p-links span{color:var(--muted)}
+.p-more{border:0;background:none;color:var(--accent);font-size:15px;padding:6px 0}
+.p-more:hover{background:none;color:var(--accent);text-decoration:underline}
+
+.proj-intro{font-size:15px;color:var(--muted);max-width:44em;margin:18px 0 32px}
+/* Synthèse */
+.syn-intro{font-size:17px;color:var(--muted);margin:-24px 0 28px}
+.syn-wrap{border:0;background:var(--tile);border-radius:22px}
+.syn th,.syn td{border-bottom:1px solid var(--hair)}
+.syn thead th{background:none;color:var(--muted);font-weight:600;letter-spacing:0}
+.syn tbody tr:hover,.syn tbody tr:focus{background:var(--hair)}
+.chk{width:24px;height:24px;background:var(--accent);box-shadow:none;font-size:.75rem}
+.nochk{color:var(--line)}
+.syn td.go svg{color:var(--muted)}
+.syn-legend b{color:var(--accent)}
+.mob-comps i{background:var(--accent-soft);color:var(--accent)}
+
+/* Expériences */
+.exp{background:var(--tile);border:0;border-radius:22px;padding:30px}
+.exp::after{display:none}
+.exp:hover{transform:none;border-color:transparent}
+.exp .date{font-family:inherit;color:var(--muted);font-size:13px;font-weight:500}
+.exp .now{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.exp .now .dot{background:var(--ok)}
+.exp h3{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.exp li{color:var(--muted)}
+
+/* Recommandation */
+.quote{background:none;border:0;padding:0;max-width:880px}
+.quote p{font-size:clamp(1.4rem,2.8vw,2rem);font-style:normal;font-weight:600;letter-spacing:-.025em;line-height:1.3;color:var(--ink)}
+.quote p:nth-of-type(2){font-size:clamp(1.1rem,1.8vw,1.3rem);font-weight:500;letter-spacing:-.01em;color:var(--muted)}
+.quote .author .av{background:var(--tile);color:var(--ink)}
+.qualities span{background:var(--tile);border:0}
+.qualities svg{color:var(--accent)}
+
+/* Veille */
+.veille-main{background:var(--tile);border:0;border-radius:26px;padding:36px}
+.veille-main h3{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.03em}
+.veille-card{background:var(--tile);border:0;border-radius:22px}
+.veille-card:hover{transform:none;border-color:transparent}
+.veille-card .v-ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent)}
+.art-title{font-size:28px;font-weight:700;letter-spacing:-.025em}
+.article{background:var(--tile);border:0;border-radius:22px;padding:28px}
+.article:hover{transform:none;border-color:transparent}
+.art-date,.art-src{background:none;border:0;padding:0;color:var(--muted);font-weight:500}
+.article h4{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.article .take{background:var(--sec);border-left:0;border-radius:12px;color:var(--ink)}
+.art-link{color:var(--accent)}
+
+/* Contact */
+.c-link{background:var(--tile);border:0;border-radius:16px}
+.c-link:hover{background:var(--tile);border-color:transparent;transform:none}
+.c-link .c-ico{background:var(--accent-soft);color:var(--accent)}
+.field input,.field textarea{background:var(--tile);border:1px solid transparent;border-radius:12px;font-size:17px}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.field input:focus+label,.field input:not(:placeholder-shown)+label,.field textarea:focus+label,.field textarea:not(:placeholder-shown)+label{color:var(--accent)}
+
+/* Pied de page, boutons flottants */
+footer{margin-top:0;border-top:1px solid var(--hair);padding:28px 22px;font-size:12px;color:var(--muted)}
+#toTop{width:44px;height:44px;background:var(--orb);color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.toast{background:rgba(29,29,31,.92);color:#f5f5f7;border:0;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast svg{color:#30d158}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--accent)}}
+
+/* Fiches détaillées */
+.overlay{background:rgba(0,0,0,.32)}
+.modal-box{background:var(--bg);border:0;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.25);padding:44px}
+.m-close,.t-close{width:32px;height:32px;border:0;background:var(--hair);color:var(--ink)}
+.m-close:hover{background:var(--line);color:var(--ink);transform:none}
+.m-head .m-place{background:none;padding:0;color:var(--muted)}
+.m-head h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;letter-spacing:-.03em}
+.m-sec h4{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--ink)}
+.m-steps li{background:var(--tile);border:0}
+.m-steps li::before{background:var(--accent)}
+.m-chips span{background:var(--tile);border:0}
+.m-chips.comp span{background:var(--accent-soft);color:var(--accent)}
+
+/* Écran d'entrée « bonjour » */
+body.locked{overflow:hidden}
+#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);color:var(--ink);transition:opacity .8s ease,visibility .8s}
+#intro.leave{opacity:0;visibility:hidden}
+#intro.gone{display:none}
+.intro-inner{display:grid;place-items:center;padding:24px;text-align:center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+#intro.leave .intro-inner{transform:scale(1.05)}
+.intro-inner>*{grid-area:1/1}
+.hello-word{margin:0;font-size:clamp(4rem,15vw,10rem);font-weight:600;letter-spacing:-.045em;line-height:1;color:var(--accent);opacity:0;filter:blur(14px);transform:translateY(14px);transition:opacity .45s ease,filter .45s ease,transform .45s ease}
+.hello-word.on{opacity:1;filter:blur(0);transform:none}
+.intro-final{display:flex;flex-direction:column;align-items:center;gap:16px;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+#intro.ready .intro-final{opacity:1;transform:none;pointer-events:auto}
+.intro-name{margin:0;font-size:clamp(2.6rem,8vw,5.5rem);font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.intro-sub{margin:0;color:var(--muted);font-size:clamp(1.05rem,2vw,1.3rem)}
+.intro-btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border:0;border-radius:980px;background:var(--accent);color:#fff;font:inherit;font-size:17px;font-weight:500;cursor:pointer;transition:background .2s}
+.intro-btn:hover{background:color-mix(in srgb,var(--accent) 86%,#000)}
+.intro-btn:focus-visible{outline:3px solid var(--accent-soft);outline-offset:3px}
+.intro-btn svg{width:16px;height:16px}
+.intro-hint{font-size:13px;color:var(--muted)}
+.intro-hint kbd{font-family:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.intro-skip{position:absolute;top:16px;right:18px;padding:10px 12px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+.intro-skip:hover{color:var(--ink)}
+
+/* Terminal secret */
+.term{border-radius:12px;background:#1e1e1e;border:0;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;color:#e5e5e7}
+.term-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#2c2c2e;border-bottom:1px solid #000}
+.term-bar span{width:12px;height:12px;border-radius:50%}
+.term-bar span:nth-child(1){background:#ff5f57}.term-bar span:nth-child(2){background:#febc2e}.term-bar span:nth-child(3){background:#28c840}
+.term-bar em{margin:0 auto;padding-right:40px;font-style:normal;font-size:13px;color:#9a9a9e}
+.t-out,.t-line{font-family:inherit}
+.t-out{color:#e5e5e7}
+.t-out .pr,.t-line .pr{color:#bf5af2}
+.t-out .ok{color:#30d158}.t-out .err{color:#ff6b6b}.t-out .dim{color:#8e8e93}
+.t-line input{caret-color:#bf5af2}
+.secret-term .t-close{background:none;color:#9a9a9e}
+
+@media (max-width:860px){section{padding:84px 0}.hero{min-height:0;padding-top:24px}.about-grid{gap:40px}}
+@media (max-width:640px){main{padding:0 18px}.header-inner{padding:10px 16px}section{padding:64px 0}.hero-section{padding:24px 0 64px}.stats{gap:28px}.modal-box{padding:30px 20px}.skill-card,.exp,.article,.p-body{padding:24px}}
+.hero h2 .hi{display:block;font-size:.5em;letter-spacing:-.03em;color:var(--ink);margin-bottom:.12em}
+.project.featured .p-thumb svg.big{width:120px;height:120px;stroke-width:1.4}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.avatar-wrap{width:min(340px,78vw)}}
+@media (max-width:640px){.hello{font-size:12px}.search{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.intro-final,.hello-word,#typed{opacity:1;transform:none;filter:none}}
+
+/* Visuel d'accueil : fenêtre macOS + Dock */
+:root{--cm:#707f8c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--cm:#7f8c98}}
+:root[data-theme=dark]{--cm:#7f8c98}
+.hero-vis{display:flex;flex-direction:column;align-items:center;gap:26px;width:100%;max-width:480px;margin:0 auto}
+.mac{width:100%;background:var(--win);border-radius:14px;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 24px 60px rgba(0,0,0,.12)}
+:root[data-theme=dark] .mac{box-shadow:0 0 0 .5px rgba(255,255,255,.14),0 24px 60px rgba(0,0,0,.6)}
+.mac-bar{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;background:var(--winbar);border-bottom:1px solid var(--hair)}
+.mac-bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.mac-bar i:nth-child(2){background:#febc2e}.mac-bar i:nth-child(3){background:#28c840}
+.mac-bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--muted);pointer-events:none}
+.mac-code{margin:0;padding:20px 20px 24px 8px;font:13.5px/1.8 "SF Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:pre;overflow:hidden;counter-reset:ln}
+.mac-code .l{display:block;opacity:0;transform:translateY(4px)}
+.mac-code .l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.2em;margin-right:14px;text-align:right;color:var(--p)}
+.visible .mac-code .l{animation:lineIn .45s ease forwards;animation-delay:calc(var(--i) * .3s + .3s)}
+@keyframes lineIn{to{opacity:1;transform:none}}
+.c-k{color:var(--k)}.c-f{color:var(--t)}.c-s{color:var(--s)}.c-c{color:var(--cm)}
+.cur2{display:inline-block;width:2px;height:1.15em;margin-left:3px;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+.dock{display:flex;gap:12px;padding:12px 14px 10px;border-radius:24px;background:color-mix(in srgb,var(--tile-a) 80%,transparent);border:1px solid var(--hair)}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;width:62px}
+.app b{display:grid;place-items:center;width:50px;height:50px;border-radius:12px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.14);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.app b svg{width:24px;height:24px}
+.app:hover b{transform:translateY(-8px) scale(1.08)}
+.app span{font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap}
+@media (max-width:860px){.hero-vis{max-width:440px;margin-top:8px}}
+@media (max-width:420px){.mac-code{font-size:12px;padding-right:12px}.mac-code .l::before{width:1.6em;margin-right:10px}.dock{gap:6px;padding:10px 10px 8px}.app{width:56px}.app b{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.mac-code .l{opacity:1;transform:none}}
+
+/* Visuel d'accueil : écran verrouillé d'iPhone, mes réussites arrivent en notifications */
+.phone-wrap{display:flex;justify-content:center;width:100%}
+.phone{width:min(310px,78vw);aspect-ratio:9/19;padding:11px;border-radius:52px;background:#1d1d1f;box-shadow:0 0 0 2px #3a3a3c inset,0 30px 70px rgba(60,20,90,.25)}
+.screen{position:relative;height:100%;border-radius:42px;overflow:hidden;color:#fff;background:radial-gradient(120% 70% at 20% 0%,#f9c5d1 0%,transparent 60%),radial-gradient(110% 70% at 100% 30%,#c9a7ff 0%,transparent 62%),radial-gradient(120% 80% at 50% 100%,#ffb38a 0%,transparent 60%),#b98cf0}
+.island{position:absolute;top:10px;left:50%;width:31%;height:26px;border-radius:20px;background:#000;transform:translateX(-50%)}
+.ls-date{margin-top:58px;text-align:center;font-size:15px;font-weight:600;opacity:.92}
+.ls-date::first-letter{text-transform:uppercase}
+.ls-time{text-align:center;font-size:clamp(64px,22vw,84px);font-weight:700;letter-spacing:-.03em;line-height:1;text-shadow:0 2px 12px rgba(80,30,120,.18)}
+.notifs{position:absolute;left:10px;right:10px;top:42%;display:flex;flex-direction:column;gap:8px}
+.notif{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:20px;background:rgba(255,255,255,.72);color:#1d1d1f;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 6px 18px rgba(60,20,90,.12);transform-origin:top center;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.9,.25,1.15)}
+.notif.enter{opacity:0;transform:translateY(-22px) scale(.94)}
+.notif.leave{opacity:0;transform:scale(.92)}
+.notif:nth-child(n+4){opacity:0;transform:scale(.92)}
+.notif .ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:#fff}
+.notif .ic svg{width:18px;height:18px}
+.notif .tx{min-width:0;flex:1}
+.notif .hd{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#6e6e73}
+.notif .hd b{color:#1d1d1f;font-weight:600}
+.notif p{margin:1px 0 0;font-size:13px;line-height:1.3}
+.ls-foot{position:absolute;left:24px;right:24px;bottom:34px;display:flex;justify-content:space-between}
+.ls-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(40,20,60,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ls-btn svg{width:19px;height:19px;color:#fff}
+.homebar{position:absolute;left:50%;bottom:9px;width:36%;height:5px;border-radius:3px;background:#fff;opacity:.9;transform:translateX(-50%)}
+@media (max-width:860px){.phone{width:min(290px,76vw)}}
+</style>
+</head>
+<body class="locked">
+
+<!-- Icônes SVG -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 19 5"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V21H9z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v14M6 12l6 6 6-6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></symbol>
+    <symbol id="i-pdf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15h6M9 18h4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h10"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="6" rx="2"/><rect x="17" y="14" width="5" height="6" rx="2"/><path d="M20 20a3 3 0 0 1-3 2h-3"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.4 3.4 3.4 9.4 0 12.8M18.4 5.6c-3.4 3.4-3.4 9.4 0 12.8"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  </defs>
+</svg>
+
+<div id="intro" role="dialog" aria-label="Entrée sur le portfolio">
+  <button class="intro-skip" id="skipIntro">Passer</button>
+  <div class="intro-inner">
+    <p class="hello-word" id="helloWord" aria-hidden="true"></p>
+    <div class="intro-final">
+      <h1 class="intro-name" id="introName">Lyria Laouedj</h1>
+      <p class="intro-sub">BTS SIO · SLAM</p>
+      <button class="intro-btn" id="enterBtn">Entrer <svg><use href="#i-arrow"/></svg></button>
+      <span class="intro-hint">ou appuie sur <kbd>Entrée</kbd></span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EN-TÊTE ===== -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#accueil" class="brand">
+      <div class="monogram">LL</div>
+      <div class="brand-text">
+        <h1>Laouedj Lyria</h1>
+        <span class="badge">BTS SIO SLAM</span>
+      </div>
+    </a>
+
+    <nav class="main" id="nav">
+      <a href="#accueil" class="active">Accueil</a>
+      <a href="#apropos">À propos</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#synthese">Synthèse</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#recommandation">Avis</a>
+      <a href="#veille">Veille</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="search">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input type="text" id="searchInput" placeholder="Rechercher…" autocomplete="off" aria-label="Rechercher dans le portfolio">
+      <kbd>Ctrl K</kbd>
+      <div class="results" id="results"></div>
+    </div>
+
+    <button class="icon-btn lang-btn" id="langBtn" aria-label="Changer de langue" title="English version">EN</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème"><svg><use href="#i-sun"/></svg></button>
+    <button class="icon-btn burger" id="burger" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== ACCUEIL ===== -->
+<section id="accueil" class="hero-section" data-title="Accueil">
+  <div class="hero">
+    <div>
+      <span class="hello reveal"><span class="dot"></span> En apprentissage · Technicienne support chez Agil'it (CERFRANCE)</span>
+      <h2 class="reveal d1"><span class="hi">Bonjour, je suis</span><span class="grad-text">Lyria Laouedj</span></h2>
+      <div class="typing reveal d2"><span id="typed"></span><span class="caret"></span></div>
+      <p class="lead reveal d2">Étudiante en <strong>BTS SIO option SLAM</strong> en apprentissage à Lyon, après trois années d'alternance en comptabilité. Mon objectif : travailler à l'interface entre la <strong>finance</strong> et l'<strong>informatique</strong>, et évoluer vers les systèmes d'information financiers.</p>
+      <div class="btns reveal d3">
+        <a href="#projets" class="btn btn-primary"><svg><use href="#i-folder"/></svg> Voir mes projets</a>
+        <a href="cv-lyria-laouedj.pdf" download class="btn btn-ghost" id="cvBtn"><svg><use href="#i-down"/></svg> Télécharger mon CV</a>
+      </div>
+      <div class="stats reveal d3">
+        <div class="stat"><b class="grad-text" data-count="3" data-suffix=" ans">0</b><span>d'alternance en comptabilité</span></div>
+        <div class="stat"><b class="grad-text" data-count="4">0</b><span>logiciels métiers maîtrisés</span></div>
+        <div class="stat"><b class="grad-text" data-count="8" data-suffix=" ans">0</b><span>de conservatoire</span></div>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <div class="phone-wrap" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="island"></div>
+            <div class="ls-date" id="lsDate"></div>
+            <div class="ls-time" id="lsTime">9:41</div>
+            <div class="notifs" id="notifs"></div>
+            <div class="ls-foot"><span class="ls-btn"><svg><use href="#i-sun"/></svg></span><span class="ls-btn"><svg><use href="#i-box"/></svg></span></div>
+            <div class="homebar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#apropos" class="scroll-ind" aria-label="Descendre"></a>
+</section>
+
+<!-- ===== À PROPOS ===== -->
+<section id="apropos" data-title="À propos">
+  <div class="section-box reveal">
+    <div class="section-head">
+      <div class="h-ico"><svg><use href="#i-user"/></svg></div>
+      <span class="num">01.</span><h2>À propos de moi</h2><div class="line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <div class="hybrid"><span class="pill">Finance</span><span class="plus grad-text">+</span><span class="pill">Informatique</span></div>
+        <p>Après trois ans d'alternance au service comptable d'APRIL Santé Prévoyance, j'ai découvert que ce qui me passionnait le plus, c'était d'<strong>automatiser et d'optimiser</strong> les processus. C'est en développant un tableau de bord KPI en VBA que j'ai décidé de me tourner vers l'informatique.</p>
+        <p>Le BTS SIO est pour moi l'occasion d'acquérir de solides bases techniques, tout en mettant à profit ma rigueur, ma curiosité et mon esprit d'analyse. Je suis en apprentissage : 2 jours à l'école, 3 jours en entreprise.</p>
+        <div class="info-list">
+          <div><svg><use href="#i-pin"/></svg> Lyon</div>
+          <div><svg><use href="#i-cap"/></svg> BTS SIO en apprentissage — Nexa Digital School</div>
+          <div><svg><use href="#i-brief"/></svg> Technicienne support — Agil'it (CERFRANCE)</div>
+          <div><svg><use href="#i-user"/></svg> Déléguée de classe</div>
+        </div>
+        <h3>Centres d'intérêt</h3>
+        <div class="tags">
+          <span>Basketball</span><span>Handball</span><span>Volleyball</span><span>8 ans de conservatoire</span><span>Vie associative</span>
+        </div>
+      </div>
+      <div>
+        <h3>Mon parcours</h3>
+        <div class="timeline">
+          <div class="tl-item"><span class="date">2026 — 2028</span><h4>BTS SIO (option SLAM)</h4><p>Nexa Digital School — en apprentissage, 2 jours à l'école / 3 jours en entreprise.</p></div>
+          <div class="tl-item"><span class="date">2023 — 2026</span><h4>DCG — L1, L2, L3</h4><p>ENGDE (École supérieure de gestion et d'expertise comptable), en alternance chez APRIL Santé Prévoyance.</p></div>
+          <div class="tl-item"><span class="date">2022</span><h4>Baccalauréat</h4><p>Obtention du baccalauréat.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPÉTENCES ===== -->
+<section id="competences" data-title="Compétences">
+  <div class="section-box reveal">
+    <div class="section-head">
+      <div class="h-ico"><svg><use href="#i-code"/></svg></div>
+      <span class="num">02.</span><h2>Compétences</h2><div class="line"></div>
+    </div>
+    <div class="lvl-legend">
+      <span><i class="dotl m"></i>Maîtrisé : je l'utilise au quotidien en autonomie</span>
+      <span><i class="dotl o"></i>Opérationnel : je l'utilise régulièrement</span>
+      <span><i class="dotl a"></i>En apprentissage : je le découvre en formation</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3><svg><use href="#i-chart"/></svg> Bureautique & automatisation</h3>
+        <div class="bar"><div class="bar-top"><span>Excel</span><span class="lvl lvl-m">Maîtrisé</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>VBA (macros, boutons interactifs)</span><span class="lvl lvl-o">Opérationnel</span></div><div class="bar-track"><div class="bar-fill" data-w="65"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Word</span><span class="lvl lvl-m">Maîtrisé</span></div><div class="bar-track"><div class="bar-fill" data-w="90"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>PowerPoint</span><span class="lvl lvl-o">Opérationnel</span></div><div class="bar-track"><div class="bar-fill" data-w="65"></div></div></div>
+        <div class="tags" style="margin-top:18px"><span>Power Query</span><span>Macros d'import d'écritures</span></div>
+      </div>
+      <div class="skill-card">
+        <h3><svg><use href="#i-euro"/></svg> Logiciels & métier finance</h3>
+        <div class="bar"><div class="bar-top"><span>Sage X3</span><span class="lvl lvl-o">Opérationnel</span></div><div class="bar-track"><div class="bar-fill" data-w="65"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>AS400</span><span class="lvl lvl-o">Opérationnel</span></div><div class="bar-track"><div class="bar-fill" data-w="65"></div></div></div>
+        <div class="bar"><div class="bar-top"><span>Diapason</span><span class="lvl lvl-o">Opérationnel</span></div><div class="bar-track"><div class="bar-fill" data-w="65"></div></div></div>
+        <div class="tags" style="margin-top:18px">
+          <span>Écritures comptables</span><span>Rapprochement bancaire</span><span>Lettrage</span><span>Déclaration de TVA</span><span>Clôture mensuelle</span><span>Dossier de révision</span><span>Contrôle interne</span><span>Indicateurs KPI</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><svg><use href="#i-headset"/></svg> Support & informatique</h3>
+        <div class="tags">
+          <span>Ticketing</span><span>Gestion de parc</span><span>Gestion du stock de matériel</span><span>Interventions sur site</span><span>Rédaction de procédures</span>
+        </div>
+        <h3 style="margin-top:24px"><svg><use href="#i-code"/></svg> En apprentissage au BTS</h3>
+        <p class="note">Les compétences que je développe actuellement en formation.</p>
+        <div class="tags">
+          <span class="learning">HTML / CSS</span><span class="learning">Git</span><span class="learning">Modélisation de données</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><svg><use href="#i-user"/></svg> Savoir-être</h3>
+        <div class="tags">
+          <span>Autonomie</span><span>Proactivité</span><span>Rigueur</span><span>Esprit d'analyse</span><span>Organisation</span><span>Capacité d'apprentissage</span>
+        </div>
+      </div>
+    </div>
+    <div class="blocs">
+      <div class="bloc"><div class="b-num grad-text">B1</div><strong>Support & mise à disposition de services</strong><p>Gestion du patrimoine informatique, traitement des incidents, documentation.</p></div>
+      <div class="bloc"><div class="b-num grad-text">B2</div><strong>Conception & développement d'applications</strong><p>Analyse du besoin, développement, tests et déploiement.</p></div>
+      <div class="bloc"><div class="b-num grad-text">B3</div><strong>Cybersécurité des services</strong><p>Protection des données, sécurisation du code, RGPD.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJETS ===== -->
+<section id="projets" data-title="Projets">
+  <div class="section-box reveal">
+    <div class="section-head">
+      <div class="h-ico"><svg><use href="#i-folder"/></svg></div>
+      <span class="num">03.</span><h2>Mes projets</h2><div class="line"></div>
+    </div>
+    <div class="filters">
+      <button class="filter active" data-f="all">Tous</button>
+      <button class="filter" data-f="app">Applications</button>
+      <button class="filter" data-f="auto">Automatisation</button>
+      <button class="filter" data-f="support">Support</button>
+      <button class="filter" data-f="perso">Perso</button>
+    </div>
+    <p class="proj-intro">Les outils ci-dessous ont été développés avec l'aide de Claude, une IA : j'ai défini les besoins, testé chaque version et ajusté jusqu'au bon résultat.</p>
+    <div class="projects">
+      <article class="project featured" data-cat="app" data-search="stock inventaire agil'it cerfrance douchette code-barre scanner matériel informatique gestion de parc excel">
+        <div class="p-thumb th1"><span class="p-cat">Application</span><span class="p-star">★ Projet phare</span><svg class="big"><use href="#i-box"/></svg></div>
+        <div class="p-body"><h3>Outil de stock et d'inventaire Agil'it</h3>
+          <p>Application web qui remplace le suivi à la main du matériel informatique du service : chaque PC, écran ou câble est scanné à la douchette, rattaché à son propriétaire et suivi à chaque mouvement.</p>
+          <ul>
+            <li><strong>Problématique :</strong> comment savoir à tout moment ce qu'il y a en stock, à qui appartient chaque appareil et ce qui a bougé entre deux inventaires ?</li>
+            <li><strong>Fonctions :</strong> scan des n° de série et des codes EAN, entrées, sorties et changements de propriétaire, inventaires hebdomadaires et trimestriels avec écarts, étiquettes, exports Excel</li>
+            <li><strong>Pensé pour le terrain :</strong> mode mémoire de la douchette pour la cave sans réseau, analyse de photos par IA pour le matériel sans code-barre, trois niveaux d'accès</li>
+            <li><strong>Résultat :</strong> une version de test présentée à mon tuteur, avec une procédure d'utilisation et un programme d'évolution sur six mois</li>
+          </ul>
+          <div class="p-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Douchette code-barre</span><span>Excel</span><span>Claude (IA)</span></div>
+          <div class="p-links"><span><svg><use href="#i-brief"/></svg> Agil'it (CERFRANCE)</span><button class="p-more" data-real="stock">Voir le détail <svg><use href="#i-arrow"/></svg></button></div></div>
+      </article>
+      <article class="project featured" data-cat="auto" data-search="tableau de bord kpi excel vba macros power query indicateurs comptables graphiques april pilotage">
+        <div class="p-thumb th1"><span class="p-cat">Automatisation</span><svg class="big"><use href="#i-chart"/></svg></div>
+        <div class="p-body"><h3>Tableau de bord KPI comptable</h3>
+          <p>Conception de A à Z d'un tableau de bord Excel pour donner à la manager du service comptable une vue d'ensemble de l'activité, sans avoir à interroger chaque comptable individuellement.</p>
+          <ul>
+            <li><strong>Problématique :</strong> comment transformer les données quotidiennes de l'équipe en indicateurs synthétiques pour suivre l'activité, la charge de travail et les résultats ?</li>
+            <li><strong>Démarche :</strong> analyse de sources de données hétérogènes, premier essai avec Power Query, puis choix de macros VBA plus simples à maintenir</li>
+            <li><strong>Réalisation :</strong> bouton de mise à jour, onglet « Paramètres » pour changer d'année en un clic, graphiques organisés par sections (métiers, courtiers, banques, frais généraux)</li>
+            <li><strong>Résultat :</strong> les indicateurs clés accessibles en quelques clics pour préparer réunions et séminaires, et un outil pensé pour durer après mon départ</li>
+          </ul>
+          <div class="p-stack"><span>Excel</span><span>VBA</span><span>Power Query</span><span>Graphiques</span><span>KPI</span></div>
+          <div class="p-links"><span><svg><use href="#i-brief"/></svg> Réalisé chez APRIL Santé Prévoyance</span><button class="p-more" data-real="kpi">Voir le détail <svg><use href="#i-arrow"/></svg></button></div></div>
+      </article>
+      <article class="project" data-cat="auto" data-search="convertisseur relevés bancaires cfonb isacompta comptabilité pdf csv excel">
+        <div class="p-thumb th1"><span class="p-cat">Automatisation</span><svg class="big"><use href="#i-euro"/></svg></div>
+        <div class="p-body"><h3>Convertisseur de relevés bancaires</h3>
+          <p>Transforme le relevé bancaire d'un client (PDF, Excel ou CSV) en fichier CFONB 120 importable dans ISACOMPTA, après un contrôle automatique des soldes. Tout est traité dans le navigateur : aucune donnée n'est envoyée.</p>
+          <div class="p-stack"><span>JavaScript</span><span>CFONB 120</span><span>ISACOMPTA</span><span>Contrôle des soldes</span></div>
+          <div class="p-links"><span><svg><use href="#i-brief"/></svg> Saisie comptable</span><button class="p-more" data-real="releves">Voir le détail <svg><use href="#i-arrow"/></svg></button></div></div>
+      </article>
+      <article class="project" data-cat="auto" data-search="copilot prompts ia intelligence artificielle cerfrance agents collaborateurs">
+        <div class="p-thumb th1"><span class="p-cat">IA</span><svg class="big"><use href="#i-ai"/></svg></div>
+        <div class="p-body"><h3>Banque de prompts Copilot Cerfrance</h3>
+          <p>Site interne qui propose aux collaborateurs des prompts et des agents Microsoft Copilot prêts à l'emploi pour leur métier : préparer un bilan agricole, expliquer la TVA ou les cotisations MSA, relancer des pièces manquantes… avec un générateur guidé et des guides illustrés.</p>
+          <div class="p-stack"><span>Microsoft Copilot</span><span>Prompt engineering</span><span>HTML / CSS / JS</span></div>
+          <div class="p-links"><span><svg><use href="#i-brief"/></svg> Cerfrance</span><button class="p-more" data-real="copilot">Voir le détail <svg><use href="#i-arrow"/></svg></button></div></div>
+      </article>
+      <article class="project" data-cat="app" data-search="pointage géolocalisation gps agents sites application proposition commerciale">
+        <div class="p-thumb th1"><span class="p-cat">Application</span><svg class="big"><use href="#i-pin"/></svg></div>
+        <div class="p-body"><h3>Pointage géolocalisé des agents</h3>
+          <p>Application où chaque agent pointe son arrivée depuis son téléphone : le pointage n'est validé que s'il se trouve dans le rayon autorisé autour de son site. Le responsable suit la journée, consulte l'historique du mois et l'exporte vers Excel.</p>
+          <div class="p-stack"><span>Géolocalisation GPS</span><span>JavaScript</span><span>Excel</span></div>
+          <div class="p-links"><span><svg><use href="#i-brief"/></svg> Proposition commerciale</span><button class="p-more" data-real="pointage">Voir le détail <svg><use href="#i-arrow"/></svg></button></div></div>
+      </article>
+      <article class="project" data-cat="support" data-search="procédures support agil'it cerfrance documentation ticketing">
+        <div class="p-thumb th2"><span class="p-cat">Support</span><svg class="big"><use href="#i-pdf"/></svg></div>
+        <div class="p-body"><h3>Procédures du support</h3><p>Création et mise à jour des procédures internes du support informatique pour harmoniser et accélérer le traitement des demandes.</p>
+          <div class="p-stack"><span>Documentation</span><span>Ticketing</span><span>Gestion de parc</span></div>
+          <div class="p-links"><span><svg><use href="#i-brief"/></svg> Agil'it (CERFRANCE)</span><button class="p-more" data-real="procedures">Voir le détail <svg><use href="#i-arrow"/></svg></button></div></div>
+      </article>
+      <article class="project" data-cat="perso" data-search="mijoté repas budget courses recettes nutrition application">
+        <div class="p-thumb th1"><span class="p-cat">Projet perso</span><svg class="big"><use href="#i-heart"/></svg></div>
+        <div class="p-body"><h3>Mijoté</h3>
+          <p>Application qui compose les repas de la semaine dans un budget donné, génère la liste de courses dans l'ordre des rayons et donne des repères de nutrition et de sport. Le menu s'ajuste seul si le budget ou le nombre de personnes change.</p>
+          <div class="p-stack"><span>JavaScript</span><span>Algorithme de menus</span><span>Version mobile</span></div>
+          <div class="p-links"><span><svg><use href="#i-brief"/></svg> Projet personnel</span><button class="p-more" data-real="mijote">Voir le détail <svg><use href="#i-arrow"/></svg></button></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TABLEAU DE SYNTHÈSE ===== -->
+<section id="synthese" data-title="Tableau de synthèse">
+  <div class="section-box reveal">
+    <div class="section-head">
+      <div class="h-ico"><svg><use href="#i-check"/></svg></div>
+      <span class="num">04.</span><h2>Tableau de synthèse</h2><div class="line"></div>
+    </div>
+    <p class="syn-intro">Mes réalisations et les compétences du <strong>bloc 1 du BTS SIO</strong> (support et mise à disposition de services informatiques) qu'elles mobilisent. Clique sur une ligne pour voir le détail.</p>
+    <div class="syn-wrap">
+      <table class="syn">
+        <thead><tr><th class="real">Réalisation</th><th title="Gérer le patrimoine informatique">C1</th><th title="Répondre aux incidents et aux demandes d'assistance et d'évolution">C2</th><th title="Développer la présence en ligne de l'organisation">C3</th><th title="Travailler en mode projet">C4</th><th title="Mettre à disposition des utilisateurs un service informatique">C5</th><th title="Organiser son développement professionnel">C6</th><th></th></tr></thead>
+        <tbody>
+          <tr data-real="stock" tabindex="0"><td class="real"><strong>Outil de stock et d'inventaire Agil'it</strong><small>Agil'it (CERFRANCE)</small><span class="mob-comps"><i>C1</i> <i>C4</i> <i>C5</i></span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="tickets" tabindex="0"><td class="real"><strong>Traitement des demandes au support</strong><small>Agil'it (CERFRANCE)</small><span class="mob-comps"><i>C2</i> <i>C5</i></span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="materiel" tabindex="0"><td class="real"><strong>Gestion du stock et du matériel</strong><small>Agil'it (CERFRANCE)</small><span class="mob-comps"><i>C1</i> <i>C5</i></span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="procedures" tabindex="0"><td class="real"><strong>Procédures du support</strong><small>Agil'it (CERFRANCE)</small><span class="mob-comps"><i>C2</i> <i>C5</i></span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="copilot" tabindex="0"><td class="real"><strong>Banque de prompts Copilot Cerfrance</strong><small>Cerfrance</small><span class="mob-comps"><i>C2</i> <i>C5</i> <i>C6</i></span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=chk>✓</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="kpi" tabindex="0"><td class="real"><strong>Tableau de bord KPI comptable</strong><small>APRIL Santé Prévoyance</small><span class="mob-comps"><i>C4</i> <i>C5</i></span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="releves" tabindex="0"><td class="real"><strong>Convertisseur de relevés bancaires</strong><small>Saisie comptable</small><span class="mob-comps"><i>C4</i> <i>C5</i></span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="pointage" tabindex="0"><td class="real"><strong>Pointage géolocalisé des agents</strong><small>Proposition commerciale</small><span class="mob-comps"><i>C4</i> <i>C5</i></span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="mijote" tabindex="0"><td class="real"><strong>Mijoté</strong><small>Projet personnel</small><span class="mob-comps"><i>C3</i> <i>C4</i> <i>C6</i></span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td><span class=chk>✓</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+          <tr data-real="veille" tabindex="0"><td class="real"><strong>Veille technologique</strong><small>BTS SIO</small><span class="mob-comps"><i>C6</i></span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=nochk>—</span></td><td><span class=chk>✓</span></td><td class="go"><svg><use href="#i-arrow"/></svg></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="syn-legend"><li><b>C1</b> Gérer le patrimoine informatique</li><li><b>C2</b> Répondre aux incidents et aux demandes d'assistance et d'évolution</li><li><b>C3</b> Développer la présence en ligne de l'organisation</li><li><b>C4</b> Travailler en mode projet</li><li><b>C5</b> Mettre à disposition des utilisateurs un service informatique</li><li><b>C6</b> Organiser son développement professionnel</li></ul>
+  </div>
+</section>
+
+<!-- ===== EXPÉRIENCES ===== -->
+<section id="experiences" data-title="Expériences">
+  <div class="section-box reveal">
+    <div class="section-head">
+      <div class="h-ico"><svg><use href="#i-brief"/></svg></div>
+      <span class="num">05.</span><h2>Expériences</h2><div class="line"></div>
+    </div>
+    <div class="exp-grid">
+      <div class="exp">
+        <span class="date">Août 2026 — aujourd'hui</span><span class="now"><span class="dot"></span> En poste</span>
+        <h3>Technicienne support</h3>
+        <div class="where"><svg><use href="#i-pin"/></svg> Agil'it (CERFRANCE) — apprentissage</div>
+        <ul>
+          <li>Traitement des demandes utilisateurs via l'outil de ticketing</li>
+          <li>Interventions et déplacements sur site</li>
+          <li>Gestion du stock et du matériel informatique</li>
+          <li>Création et mise à jour des procédures</li>
+          <li>Conception d'un outil web de gestion du stock et des inventaires</li>
+          <li>Création d'une banque de prompts Copilot pour les collaborateurs</li>
+        </ul>
+      </div>
+      <div class="exp">
+        <span class="date">Juin 2023 — juillet 2026 · 3 ans</span>
+        <h3>Aide comptable</h3>
+        <div class="where"><svg><use href="#i-pin"/></svg> APRIL Santé Prévoyance — alternance</div>
+        <ul>
+          <li>Écritures comptables et saisie des frais généraux</li>
+          <li>Rapprochements bancaires sur deux comptes (environ 100 flux par jour) et régularisation des erreurs</li>
+          <li>Gestion des justificatifs bancaires, suivi des factures, lettrages</li>
+          <li>Lettrage des comptes d'attente en clôture mensuelle</li>
+          <li>Préparation de la déclaration de TVA de la filiale</li>
+          <li>Dossier de révision</li>
+          <li>Conception du tableau de bord KPI en VBA</li>
+        </ul>
+      </div>
+      <div class="exp">
+        <span class="date">2026 — 2027 · Engagement</span>
+        <h3>Déléguée de classe</h3>
+        <div class="where"><svg><use href="#i-cap"/></svg> BTS SIO — Nexa Digital School</div>
+        <ul>
+          <li>Représentation de la classe auprès de l'équipe pédagogique</li>
+          <li>Participation aux conseils de classe</li>
+          <li>Relais d'informations et écoute des camarades</li>
+        </ul>
+      </div>
+      <div class="exp">
+        <span class="date">2021 — 2022 · Bénévolat</span>
+        <h3>Créatrice d'un club de musique</h3>
+        <div class="where"><svg><use href="#i-music"/></svg> Au lycée</div>
+        <ul>
+          <li>Création et animation du club</li>
+          <li>Préparation des cours</li>
+          <li>Organisation de projets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RECOMMANDATION ===== -->
+<section id="recommandation" data-title="Recommandation">
+  <div class="section-box reveal">
+    <div class="section-head">
+      <div class="h-ico"><svg><use href="#i-quote"/></svg></div>
+      <span class="num">06.</span><h2>Ils parlent de moi</h2><div class="line"></div>
+    </div>
+    <div class="quote">
+      <span class="qmark grad-text">“</span>
+      <p>Lyria a su démontrer son implication et son sérieux. Elle a également été force de proposition.</p>
+      <p>Elle a mené à bien un projet de A à Z pour développer un suivi automatisé de KPI. Son projet de poursuite d'études en BTS SIO s'inscrit parfaitement dans la continuité de son profil hybride entre gestion et développement.</p>
+      <div class="author">
+        <div class="av">CD</div>
+        <div><strong>Chrystèle Douy</strong><small>Responsable comptable — APRIL Santé Prévoyance</small></div>
+      </div>
+    </div>
+    <div class="qualities">
+      <span><svg><use href="#i-check"/></svg> Implication</span>
+      <span><svg><use href="#i-check"/></svg> Sérieux</span>
+      <span><svg><use href="#i-check"/></svg> Force de proposition</span>
+      <span><svg><use href="#i-check"/></svg> Optimisation des processus</span>
+      <span><svg><use href="#i-check"/></svg> Profil hybride gestion / développement</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VEILLE ===== -->
+<section id="veille" data-title="Veille technologique">
+  <div class="section-box reveal">
+    <div class="section-head">
+      <div class="h-ico"><svg><use href="#i-radar"/></svg></div>
+      <span class="num">07.</span><h2>Veille technologique</h2><div class="line"></div>
+    </div>
+    <div class="veille-main">
+      <h3 class="grad-text">Sujet : l'automatisation et l'IA dans la finance</h3>
+      <p>Comment l'automatisation et l'intelligence artificielle transforment les métiers de la comptabilité et de la finance : gains de productivité, fiabilité des données, sécurité et nouvelles compétences à acquérir.</p>
+    </div>
+    <div class="veille-grid">
+      <div class="veille-card"><div class="v-ico"><svg><use href="#i-ai"/></svg></div><h4>Automatisation comptable</h4><p>Macros, RPA et outils d'IA pour la saisie, le lettrage et les rapprochements.</p></div>
+      <div class="veille-card"><div class="v-ico"><svg><use href="#i-shield"/></svg></div><h4>Sécurité des données</h4><p>Protection des données financières, cybersécurité et conformité RGPD.</p></div>
+      <div class="veille-card"><div class="v-ico"><svg><use href="#i-pdf"/></svg></div><h4>Facturation électronique</h4><p>La réforme entrée en vigueur le 1er septembre 2026 et son impact sur la saisie et la recherche des justificatifs.</p></div>
+      <div class="veille-card"><div class="v-ico"><svg><use href="#i-cloud"/></svg></div><h4>Outils de veille</h4><p>Flux RSS, newsletters spécialisées, LinkedIn et sites de référence.</p></div>
+    </div>
+    <h3 class="art-title">Mes dernières lectures</h3>
+    <div class="articles">
+      <article class="article">
+        <div class="art-meta"><span class="art-date">26 août 2026</span><span class="art-src">Actu-Juridique</span></div>
+        <h4>Facturation électronique : ce qui change au 1er septembre 2026</h4>
+        <p>Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques, et les grandes entreprises et ETI doivent aussi en émettre. Les PME et micro-entreprises suivront le 1er septembre 2027. Les factures passent par des plateformes agréées, dans des formats structurés (UBL, CII, Factur-X) : un simple PDF envoyé par e-mail ne suffit plus.</p>
+        <p class="take"><strong>Ce que j'en retiens :</strong> moins de saisie manuelle et des données plus fiables pour les services comptables, mais des outils et des processus à adapter.</p>
+        <a class="art-link" href="https://www.actu-juridique.fr/professions/avocats/avocat-la-facturation-electronique-obligatoire-au-1er-septembre-en-dix-questions/" target="_blank" rel="noopener">Lire l'article <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="article">
+        <div class="art-meta"><span class="art-date">2 février 2026</span><span class="art-src">Les Echos, via RSM France</span></div>
+        <h4>Les experts-comptables face à l'intelligence artificielle</h4>
+        <p>Un associé du cabinet RSM explique que l'automatisation et l'IA bousculent le modèle de la profession comptable, notamment en mettant la pression sur les honoraires. Selon lui, la profession doit se préparer dès maintenant pour ne pas subir ce changement.</p>
+        <p class="take"><strong>Ce que j'en retiens :</strong> les tâches répétitives seront de plus en plus automatisées, et les profils qui comprennent à la fois la comptabilité et l'informatique seront recherchés.</p>
+        <a class="art-link" href="https://www.rsm.global/france/fr/newsroom/nos-experts-dans-les-medias/idriss-belloucif-experts-comptables-face-intelligence-artificielle" target="_blank" rel="noopener">Lire l'article <svg><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="article">
+        <div class="art-meta"><span class="art-date">5 janvier 2026</span><span class="art-src">La Banque Postale</span></div>
+        <h4>Fraude au président et faux RIB : les nouvelles méthodes</h4>
+        <p>Les fraudeurs usurpent l'identité d'un dirigeant ou d'un salarié pour obtenir un virement ou un changement de coordonnées bancaires. Ils utilisent désormais aussi les messageries instantanées, l'ingénierie sociale et parfois des deepfakes. L'article recommande de séparer la saisie et le paiement, et de toujours vérifier une demande par un canal habituel.</p>
+        <p class="take"><strong>Ce que j'en retiens :</strong> la sécurité ne repose pas que sur la technique, le contrôle interne et la vigilance des équipes comptables sont la première protection.</p>
+        <a class="art-link" href="https://www.labanquepostale.fr/entreprises/actualite/2026/fraudes-au-president-et-au-faux-rib.html" target="_blank" rel="noopener">Lire l'article <svg><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" data-title="Contact">
+  <div class="section-box reveal">
+    <div class="section-head">
+      <div class="h-ico"><svg><use href="#i-mail"/></svg></div>
+      <span class="num">08.</span><h2>Me contacter</h2><div class="line"></div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p style="color:var(--muted);margin-bottom:24px">Une question, une opportunité ou l'envie d'échanger sur un projet entre finance et informatique ? N'hésitez pas à me contacter !</p>
+        <div class="contact-links">
+          <a href="mailto:lyrialaouedj@gmail.com" class="c-link"><div class="c-ico"><svg><use href="#i-mail"/></svg></div><div><strong>E-mail</strong><small>lyrialaouedj@gmail.com</small></div></a>
+          <a href="tel:+33651811075" class="c-link"><div class="c-ico"><svg><use href="#i-phone"/></svg></div><div><strong>Téléphone</strong><small>06 51 81 10 75</small></div></a>
+          <a href="https://www.linkedin.com/in/lyria-laouedj-b4885925b" target="_blank" rel="noopener" class="c-link"><div class="c-ico"><svg><use href="#i-in"/></svg></div><div><strong>LinkedIn</strong><small>/in/lyria-laouedj</small></div></a>
+          <div class="c-link"><div class="c-ico"><svg><use href="#i-pin"/></svg></div><div><strong>Localisation</strong><small>Lyon</small></div></div>
+        </div>
+      </div>
+      <form id="contactForm">
+        <div class="field"><input type="text" id="f-name" placeholder=" " required><label for="f-name">Votre nom</label></div>
+        <div class="field"><input type="email" id="f-mail" placeholder=" " required><label for="f-mail">Votre e-mail</label></div>
+        <div class="field"><input type="text" id="f-sub" placeholder=" "><label for="f-sub">Objet</label></div>
+        <div class="field"><textarea id="f-msg" placeholder=" " required></textarea><label for="f-msg">Votre message</label></div>
+        <button class="btn btn-primary" type="submit"><svg><use href="#i-send"/></svg> Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> <strong>Laouedj Lyria</strong> — BTS SIO SLAM · Lyon</p>
+  <p class="hint">Psst… tape « terminal » dans la barre de recherche.</p>
+</footer>
+
+<div id="modal" class="overlay" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="m-close" id="mClose" aria-label="Fermer">✕</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<div id="secret" class="overlay" aria-hidden="true">
+  <div class="term secret-term" role="dialog" aria-modal="true" aria-label="Terminal">
+    <div class="term-bar"><span></span><span></span><span></span><em>lyria@portfolio:~ — terminal secret</em><button class="t-close" id="tClose" aria-label="Fermer">✕</button></div>
+    <div class="t-out" id="tOut"></div>
+    <label class="t-line"><span class="pr">lyria@portfolio:~$</span><input id="tIn" autocomplete="off" spellcheck="false" aria-label="Commande"></label>
+  </div>
+</div>
+
+<button id="toTop" aria-label="Retour en haut"><svg><use href="#i-up"/></svg></button>
+<div class="toast" id="toast"><svg><use href="#i-check"/></svg><span id="toastMsg"></span></div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
+  const root = document.documentElement;
+
+  /* ===== Langue ===== */
+  let LANG = 'fr';
+  try{ if(localStorage.getItem('lang') === 'en') LANG = 'en'; }catch(e){}
+  const t = (fr, en) => LANG === 'en' ? en : fr;
+  const sfx = c => { const x = c.dataset.suffix || ''; return LANG === 'en' && x === ' ans' ? ' years' : x; };
+
+  /* ===== Données des réalisations (fiches détaillées) ===== */
+  const COMPS = {
+    fr:['Gérer le patrimoine informatique',"Répondre aux incidents et aux demandes d'assistance et d'évolution","Développer la présence en ligne de l'organisation",'Travailler en mode projet','Mettre à disposition des utilisateurs un service informatique','Organiser son développement professionnel'],
+    en:['Manage IT assets','Handle incidents and support or change requests',"Develop the organisation's online presence",'Work in project mode','Provide users with an IT service','Organise professional development']
+  };
+  const AGIL_FR = "Agil'it (CERFRANCE) · apprentissage", AGIL_EN = "Agil'it (CERFRANCE) · apprenticeship";
+  const REAL = {
+    stock:{"comps": [1, 4, 5], "fr": {"title": "Outil de stock et d'inventaire Agil'it", "place": "Agil'it (CERFRANCE) · apprentissage · 2026", "ctx": "Au support, le matériel (PC, écrans, docks, casques, câbles…) est rangé à la cave et appartient soit à Agil'it, soit aux différents Cerfrance. Le suivi se faisait à la main : les inventaires étaient longs et les écarts difficiles à expliquer.", "goal": "Savoir à tout moment ce qui est en stock, à qui appartient chaque appareil et ce qui a bougé entre deux inventaires, puis refacturer le matériel aux Cerfrance.", "steps": ["Recenser le matériel et les besoins avec l'équipe : suivi au n° de série pour les PC et les écrans, en quantité pour les câbles et les souris.", "Construire un catalogue d'articles avec leurs codes EAN et des étagères codées pour localiser le stock.", "Gérer les mouvements : entrée, sortie vers un Cerfrance ou au rebut, changement de propriétaire, avec la possibilité d'annuler un mouvement.", "Mettre en place trois types d'inventaire : un point de départ, un inventaire hebdomadaire (n° de série) et un trimestriel (n° de série et quantités), avec la liste des écarts à la clôture.", "Adapter l'outil au terrain : mode mémoire de la douchette à la cave sans réseau, feuille de comptage Excel à remplir puis réimporter, analyse de photos par IA pour le matériel sans code-barre.", "Ajouter trois niveaux d'accès et la refacturation aux Cerfrance, rédiger la procédure d'utilisation et présenter la version de test à mon tuteur."], "tools": ["HTML", "CSS", "JavaScript", "Douchette code-barre", "Excel", "Claude (IA)"], "result": "Une version de test complète, une procédure d'utilisation et un programme d'évolution sur six mois.", "learn": "Partir du terrain : un outil n'est utile que s'il colle aux contraintes réelles (pas de réseau à la cave, matériel sans étiquette) et aux habitudes de l'équipe."}, "en": {"title": "Agil'it stock and inventory tool", "place": "Agil'it (CERFRANCE) · apprenticeship · 2026", "ctx": "At the support desk, equipment (laptops, screens, docks, headsets, cables…) is stored in the basement and belongs either to Agil'it or to the various Cerfrance offices. Tracking was done by hand: inventories took a long time and discrepancies were hard to explain.", "goal": "Know at any time what is in stock, who owns each device and what moved between two inventories, then recharge the equipment to the Cerfrance offices.", "steps": ["List the equipment and needs with the team: tracked by serial number for laptops and screens, by quantity for cables and mice.", "Build an item catalogue with EAN codes, and coded shelves to locate stock.", "Handle movements: stock in, out to a Cerfrance office or to scrap, owner change, with the option to cancel a movement.", "Set up three kinds of inventory: a baseline, a weekly inventory (serial numbers) and a quarterly one (serial numbers and quantities), with the list of discrepancies at closing.", "Fit the tool to the field: barcode reader memory mode in the basement with no network, Excel count sheet to fill in and re-import, AI photo analysis for equipment without a barcode.", "Add three access levels and recharging to Cerfrance offices, write the user guide and present the test version to my tutor."], "tools": ["HTML", "CSS", "JavaScript", "Barcode reader", "Excel", "Claude (AI)"], "result": "A complete test version, a user guide and a six-month development plan.", "learn": "Start from the field: a tool is only useful if it fits real constraints (no network in the basement, unlabelled equipment) and the team's habits."}},
+    releves:{"comps": [4, 5], "fr": {"title": "Convertisseur de relevés bancaires", "place": "Outil comptable · 2026", "ctx": "En cabinet, les relevés bancaires des clients arrivent en PDF, en Excel ou en CSV, alors que le logiciel comptable ISACOMPTA attend un fichier au format bancaire CFONB 120. Les opérations devaient être ressaisies.", "goal": "Convertir automatiquement un relevé en fichier importable, sans erreur de solde et sans envoyer de données sur un serveur.", "steps": ["Lire le relevé déposé (PDF, Excel ou CSV) et faire correspondre les colonnes : dates, libellé, débit, crédit, solde.", "Contrôler que solde de début + crédits − débits = solde de fin, et signaler les lignes dont le sens a été deviné.", "Permettre de corriger, d'ajouter ou de supprimer une ligne avant l'export.", "Générer le fichier CFONB 120 (lignes de 120 caractères, libellés découpés, accents retirés) ou un tableau CSV."], "tools": ["JavaScript", "CFONB 120", "ISACOMPTA", "Claude (IA)"], "result": "Un relevé converti en quelques secondes et contrôlé, traité entièrement dans le navigateur pour protéger les données des clients.", "learn": "Respecter un format normé à la lettre, et toujours prévoir un contrôle qui prouve que les chiffres sont justes."}, "en": {"title": "Bank statement converter", "place": "Accounting tool · 2026", "ctx": "In an accounting firm, clients' bank statements arrive as PDF, Excel or CSV, while the ISACOMPTA accounting software expects a file in the CFONB 120 banking format. Transactions had to be typed in again.", "goal": "Automatically convert a statement into an importable file, with no balance errors and without sending data to a server.", "steps": ["Read the dropped statement (PDF, Excel or CSV) and map the columns: dates, label, debit, credit, balance.", "Check that opening balance + credits − debits = closing balance, and flag lines whose direction was guessed.", "Allow correcting, adding or deleting a line before export.", "Generate the CFONB 120 file (120-character lines, split labels, accents removed) or a CSV table."], "tools": ["JavaScript", "CFONB 120", "ISACOMPTA", "Claude (AI)"], "result": "A statement converted and checked in seconds, processed entirely in the browser to protect client data.", "learn": "Follow a standard format to the letter, and always include a check that proves the figures are right."}},
+    copilot:{"comps": [2, 5, 6], "fr": {"title": "Banque de prompts Copilot Cerfrance", "place": "Cerfrance · 2026", "ctx": "Les collaborateurs ont accès à Microsoft Copilot, mais ne savent pas toujours comment lui demander un travail précis et fiable.", "goal": "Leur donner des prompts prêts à l'emploi, adaptés à leur métier, pour gagner du temps sans prendre de risque.", "steps": ["Lister les tâches courantes par métier : comptabilité et révision, conseil agricole, juridique, social et paie, relation client.", "Rédiger pour chacune un prompt structuré avec des champs à compléter, en rappelant d'anonymiser les données.", "Ajouter un générateur guidé pour construire son propre prompt et des guides illustrés pour débuter.", "Soigner l'accueil, le mode jour/nuit et protéger les réglages."], "tools": ["Microsoft Copilot", "Prompt engineering", "HTML", "CSS", "JavaScript", "Claude (IA)"], "result": "Une bibliothèque de plusieurs dizaines de prompts métier, classés et prêts à copier.", "learn": "Bien formuler une demande à une IA est une vraie compétence : le contexte, le rôle, les données fournies et le format de réponse attendu."}, "en": {"title": "Copilot prompt library for Cerfrance", "place": "Cerfrance · 2026", "ctx": "Colleagues have access to Microsoft Copilot, but don't always know how to ask it for precise, reliable work.", "goal": "Give them ready-to-use prompts suited to their job, to save time without taking risks.", "steps": ["List common tasks by job: accounting and audit, farm advice, legal, HR and payroll, client relations.", "Write a structured prompt for each, with fields to fill in and a reminder to anonymise data.", "Add a guided generator to build your own prompt, and illustrated guides for beginners.", "Polish the home page and day/night mode, and protect the settings."], "tools": ["Microsoft Copilot", "Prompt engineering", "HTML", "CSS", "JavaScript", "Claude (AI)"], "result": "A library of dozens of job-specific prompts, organised and ready to copy.", "learn": "Phrasing a request to an AI well is a real skill: context, role, data provided and expected answer format."}},
+    pointage:{"comps": [4, 5], "fr": {"title": "Pointage géolocalisé des agents", "place": "Proposition commerciale · 2026", "ctx": "Une entreprise dont les agents interviennent sur plusieurs sites cherchait à vérifier les prises de poste à distance, sans pointeuse physique.", "goal": "Permettre à chaque agent de pointer depuis son téléphone, et au responsable de contrôler les pointages.", "steps": ["Définir les sites avec leurs coordonnées GPS et un rayon autorisé.", "Créer le pointage : l'agent pointe son arrivée, sa position est comparée au site et le pointage est validé ou refusé.", "Donner au responsable la situation du jour, un historique par mois et par agent, et une copie vers Excel.", "Rédiger la proposition commerciale qui présente la solution."], "tools": ["Géolocalisation GPS", "JavaScript", "Excel", "Claude (IA)"], "result": "Une maquette fonctionnelle et une proposition commerciale prêtes à présenter.", "learn": "Traduire un besoin client en fonctionnalités concrètes, et penser au respect de la vie privée quand on utilise la géolocalisation."}, "en": {"title": "Geolocated staff check-in", "place": "Sales proposal · 2026", "ctx": "A company whose agents work across several sites wanted to check start times remotely, without a physical time clock.", "goal": "Let each agent check in from their phone, and let the manager review check-ins.", "steps": ["Define the sites with their GPS coordinates and an allowed radius.", "Build the check-in: the agent checks in, their position is compared with the site and the check-in is approved or refused.", "Give the manager today's status, a history by month and by agent, and a copy to Excel.", "Write the sales proposal presenting the solution."], "tools": ["GPS geolocation", "JavaScript", "Excel", "Claude (AI)"], "result": "A working prototype and a sales proposal ready to present.", "learn": "Turning a client's need into concrete features, and thinking about privacy when using geolocation."}},
+    mijote:{"comps": [3, 4, 6], "fr": {"title": "Mijoté", "place": "Projet personnel · 2026", "ctx": "Bien manger avec un petit budget demande du temps : composer les menus, faire la liste de courses, comparer les prix.", "goal": "Composer automatiquement les repas de la semaine sans jamais dépasser le budget choisi.", "steps": ["Construire une base de recettes avec leur coût par portion.", "Écrire la règle de composition : deux repas de poisson, trois de viande ou volaille, le reste végétarien, jamais plus de deux fois le même plat, et environ 8 % du budget gardé pour les fruits et les imprévus.", "Générer la liste de courses dans l'ordre des rayons, avec des quantités arrondies aux paquets vendus.", "Ajouter un bilan nutrition, des séances de sport à la maison, une version téléphone et un site de présentation."], "tools": ["JavaScript", "HTML", "CSS", "Claude (IA)"], "result": "Une application complète, avec sa version mobile, son site et son support de présentation.", "learn": "Transformer des règles en algorithme, et tester les cas limites : petit budget, changement de magasin, une personne en plus."}, "en": {"title": "Mijoté", "place": "Personal project · 2026", "ctx": "Eating well on a small budget takes time: planning meals, writing the shopping list, comparing prices.", "goal": "Automatically plan the week's meals without ever going over the chosen budget.", "steps": ["Build a recipe base with the cost per portion.", "Write the planning rule: two fish meals, three meat or poultry, the rest vegetarian, never the same dish more than twice, and about 8% of the budget kept for fruit and extras.", "Generate the shopping list in aisle order, with quantities rounded to the packs sold.", "Add a nutrition summary, home workouts, a phone version and a presentation site."], "tools": ["JavaScript", "HTML", "CSS", "Claude (AI)"], "result": "A complete app, with its mobile version, website and presentation deck.", "learn": "Turning rules into an algorithm, and testing edge cases: small budget, change of shop, one more person."}},
+    kpi:{comps:[4,5],
+      fr:{title:'Tableau de bord KPI comptable',place:'APRIL Santé Prévoyance · alternance · 2023 — 2026',
+        ctx:"Au service comptable, chaque comptable gère son propre périmètre avec ses propres fichiers. Pour avoir une vision d'ensemble, la manager devait interroger chaque personne, ce qui rendait le pilotage long, en particulier pour préparer les réunions et les séminaires.",
+        goal:"Transformer les données quotidiennes de l'équipe en indicateurs synthétiques pour suivre l'activité, la charge de travail et les résultats du service.",
+        steps:["Recenser les sources de données : logiciel comptable, fichiers Excel de chaque comptable, fichier de suivi des clôtures mensuelles.","Échanger avec un contrôleur de gestion qui utilise Power BI, puis écarter cet outil : les sources étaient trop hétérogènes.","Construire une première version avec Power Query pour relier automatiquement les fichiers.","Constater qu'au changement d'année les liens cassaient et que la maintenance serait trop complexe pour ma tutrice.","Refaire l'outil en VBA : macros qui retrouvent le bon fichier, bouton de mise à jour et onglet « Paramètres » où il suffit de changer le chemin chaque année.","Organiser les graphiques par sections (métiers, courtiers, banques, frais généraux) et documenter les sources, les règles de calcul et la date de mise à jour."],
+        tools:['Excel','VBA','Power Query','Sage X3'],
+        result:"Un fichier clair qui donne en quelques clics les indicateurs clés pour préparer réunions et séminaires, et qui continue de fonctionner après mon départ.",
+        learn:"Choisir la solution la plus simple à maintenir pour l'utilisateur final plutôt que la plus technique, et accepter de revenir en arrière quand une première approche ne tient pas dans la durée."},
+      en:{title:'Accounting KPI dashboard',place:'APRIL Santé Prévoyance · work-study · 2023 — 2026',
+        ctx:"In the accounting department, each accountant manages their own scope with their own files. To get an overall view, the manager had to ask each person, which made steering the team slow, especially when preparing meetings and seminars.",
+        goal:"Turn the team's daily data into summary indicators to track activity, workload and results.",
+        steps:["List the data sources: accounting software, each accountant's Excel files, the monthly closing tracker.","Talk with a management controller who uses Power BI, then rule this tool out: the sources were too varied.","Build a first version with Power Query to link the files automatically.","Notice that the links broke at the change of year and that maintenance would be too complex for my tutor.","Rebuild the tool in VBA: macros that find the right file, an update button and a « Settings » tab where you only change the path each year.","Organise the charts by section (business lines, brokers, banks, overheads) and document the sources, calculation rules and update date."],
+        tools:['Excel','VBA','Power Query','Sage X3'],
+        result:"A clear file that gives the key indicators in a few clicks to prepare meetings and seminars, and that keeps working after I leave.",
+        learn:"Choosing the solution that is easiest for the end user to maintain rather than the most technical one, and accepting to step back when a first approach does not hold over time."}},
+    procedures:{comps:[2,5],
+      fr:{title:'Procédures du support',place:AGIL_FR,
+        ctx:"Au support informatique, une même demande doit être traitée de la même façon quel que soit le technicien qui la prend en charge.",
+        goal:"Disposer de procédures claires et à jour pour harmoniser les interventions et faciliter la reprise des dossiers.",
+        steps:["Repérer les demandes et les interventions qui reviennent souvent.","Rédiger les procédures étape par étape, avec les points de vigilance.","Mettre à jour les procédures existantes quand les outils ou les pratiques évoluent.","Partager les procédures avec l'équipe et les ajuster selon les retours."],
+        tools:['Outil de ticketing','Documentation interne'],
+        result:"Des interventions plus homogènes et une prise en main facilitée pour les personnes qui reprennent un sujet.",
+        learn:"Écrire pour être compris par quelqu'un d'autre demande de la rigueur : chaque étape doit être vérifiable et sans ambiguïté."},
+      en:{title:'Support procedures',place:AGIL_EN,
+        ctx:"At the IT support desk, the same request must be handled the same way whichever technician takes it.",
+        goal:"Have clear, up-to-date procedures to standardise interventions and make it easier to pick up a case.",
+        steps:["Identify recurring requests and interventions.","Write step-by-step procedures, with points to watch.","Update existing procedures when tools or practices change.","Share the procedures with the team and adjust them based on feedback."],
+        tools:['Ticketing tool','Internal documentation'],
+        result:"More consistent interventions and an easier start for anyone picking up a topic.",
+        learn:"Writing for someone else requires rigour: every step must be checkable and unambiguous."}},
+    tickets:{comps:[2,5],
+      fr:{title:'Traitement des demandes au support',place:AGIL_FR,
+        ctx:"Les utilisateurs signalent leurs incidents et leurs besoins via l'outil de ticketing du support informatique.",
+        goal:"Répondre rapidement aux demandes et rétablir le service pour les utilisateurs.",
+        steps:["Qualifier la demande : incident ou demande, urgence, utilisateur concerné.","Résoudre à distance ou en me déplaçant sur site si nécessaire.","Transmettre au bon interlocuteur quand la demande dépasse mon périmètre.","Suivre le ticket jusqu'à sa clôture et tenir l'utilisateur informé."],
+        tools:['Outil de ticketing','Interventions sur site'],
+        result:"Des demandes suivies de bout en bout, avec une trace de chaque intervention.",
+        learn:"Écouter l'utilisateur, reformuler son besoin et prioriser selon l'impact sur son travail."},
+      en:{title:'Handling support requests',place:AGIL_EN,
+        ctx:"Users report their incidents and needs through the IT support ticketing tool.",
+        goal:"Respond quickly to requests and restore service for users.",
+        steps:["Qualify the request: incident or request, urgency, user concerned.","Solve it remotely or on site when needed.","Hand it over to the right person when it goes beyond my scope.","Follow the ticket until it is closed and keep the user informed."],
+        tools:['Ticketing tool','On-site interventions'],
+        result:"Requests followed from start to finish, with a record of every intervention.",
+        learn:"Listening to users, rephrasing their need and prioritising based on the impact on their work."}},
+    materiel:{comps:[1,5],
+      fr:{title:'Gestion du stock et du matériel',place:AGIL_FR,
+        ctx:"Le support gère le matériel informatique mis à disposition des collaborateurs.",
+        goal:"Savoir à tout moment quel matériel est disponible et à qui il est attribué.",
+        steps:["Tenir à jour le stock de matériel disponible.","Préparer le matériel avant sa remise aux utilisateurs.","Suivre les entrées, les sorties et les retours de matériel."],
+        tools:['Inventaire du parc','Outil de ticketing'],
+        result:"Un stock suivi qui permet de répondre plus vite aux besoins en matériel.",
+        learn:"La gestion d'un parc demande de la méthode : une information qui n'est pas à jour fait perdre du temps à tout le monde."},
+      en:{title:'Stock and equipment management',place:AGIL_EN,
+        ctx:"The support team manages the IT equipment provided to employees.",
+        goal:"Know at any time which equipment is available and who it is assigned to.",
+        steps:["Keep the stock of available equipment up to date.","Prepare equipment before handing it to users.","Track equipment coming in, going out and being returned."],
+        tools:['IT asset inventory','Ticketing tool'],
+        result:"A tracked stock that makes it faster to meet equipment needs.",
+        learn:"Managing IT assets takes method: information that is not up to date wastes everyone's time."}},
+    portfolio:{comps:[6],
+      fr:{title:'Ce portfolio',place:'Projet personnel · BTS SIO · 2026',
+        ctx:"Le portfolio est demandé pour l'épreuve E4 du BTS SIO. Je voulais un site qui me ressemble et qui présente clairement mon profil hybride.",
+        goal:"Présenter mon parcours, mes réalisations et ma veille sur une seule page, consultable sur ordinateur comme sur mobile.",
+        steps:["Définir le contenu à partir de mon CV, de mon rapport de stage et de ma lettre de recommandation.","Générer la structure et les effets du site avec l'aide d'une IA.","Personnaliser chaque section, relire les textes et corriger les détails d'affichage.","Publier le site en ligne pour le partager."],
+        tools:['HTML','CSS','IA générative'],
+        result:"Un site d'une seule page avec recherche, thème clair ou sombre, version anglaise et tableau de synthèse.",
+        learn:"Utiliser une IA demande un regard critique : vérifier ce qu'elle produit, corriger et rester transparente sur son usage."},
+      en:{title:'This portfolio',place:'Personal project · BTS SIO · 2026',
+        ctx:"The portfolio is required for the E4 exam of the BTS SIO. I wanted a site that reflects who I am and clearly presents my hybrid profile.",
+        goal:"Present my background, achievements and tech watch on a single page, readable on computer and mobile.",
+        steps:["Define the content from my CV, internship report and recommendation letter.","Generate the site structure and effects with the help of an AI.","Customise each section, proofread the texts and fix display details.","Publish the site online to share it."],
+        tools:['HTML','CSS','Generative AI'],
+        result:"A single-page site with search, light or dark theme, English version and summary table.",
+        learn:"Using AI requires a critical eye: checking what it produces, correcting it and being transparent about using it."}},
+    veille:{comps:[6],
+      fr:{title:'Veille technologique',place:'BTS SIO · 2026 — 2027',
+        ctx:"Mon projet est de travailler à l'interface entre la finance et l'informatique : je dois suivre les évolutions des deux domaines.",
+        goal:"Suivre l'automatisation, l'IA et la sécurité dans la finance, ainsi que la réforme de la facturation électronique.",
+        steps:["Sélectionner des sources fiables : presse spécialisée, sites officiels, banques, cabinets.","Lire régulièrement les nouveaux articles.","Rédiger une courte synthèse de chaque article avec ce que j'en retiens.","Publier mes synthèses sur ce portfolio."],
+        tools:['Flux RSS','Newsletters','LinkedIn'],
+        result:"Des synthèses datées et sourcées, à retrouver dans la section Veille.",
+        learn:"Croiser les sources et distinguer une information fiable d'un contenu publicitaire."},
+      en:{title:'Tech watch',place:'BTS SIO · 2026 — 2027',
+        ctx:"My goal is to work at the crossroads of finance and IT, so I need to follow changes in both fields.",
+        goal:"Follow automation, AI and security in finance, as well as the e-invoicing reform.",
+        steps:["Pick reliable sources: specialised press, official websites, banks, firms.","Read new articles regularly.","Write a short summary of each article with my key takeaway.","Publish my summaries on this portfolio."],
+        tools:['RSS feeds','Newsletters','LinkedIn'],
+        result:"Dated, sourced summaries in the Tech watch section.",
+        learn:"Cross-checking sources and telling reliable information from advertising."}}
+  };
+
+  /* Loader */
+  /* ===== Écran d'entrée « bonjour » ===== */
+  const intro = $('#intro'), hw = $('#helloWord');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let entered = false, startReveals = () => {};
+  const WORDS = ['bonjour', 'hello', 'hola', 'ciao'];
+  function playHello(){
+    if(reduce){ hw.style.display = 'none'; intro.classList.add('ready'); return; }
+    let i = 0;
+    (function next(){
+      if(entered) return;
+      if(i >= WORDS.length){ hw.style.display = 'none'; intro.classList.add('ready'); return; }
+      hw.textContent = WORDS[i++];
+      requestAnimationFrame(() => hw.classList.add('on'));
+      setTimeout(() => { hw.classList.remove('on'); setTimeout(next, 420); }, 820);
+    })();
+  }
+  function enterSite(){
+    if(entered) return; entered = true;
+    intro.classList.add('leave');
+    document.body.classList.remove('locked');
+    setTimeout(() => { intro.classList.add('gone'); startReveals(); }, reduce ? 0 : 800);
+    try{ sessionStorage.setItem('introSeen', '1'); }catch(e){}
+  }
+  $('#enterBtn').addEventListener('click', enterSite);
+  $('#skipIntro').addEventListener('click', enterSite);
+  document.addEventListener('keydown', e => { if(!entered && (e.key === 'Enter' || e.key === 'Escape')){ e.preventDefault(); enterSite(); } });
+  let seen = false; try{ seen = sessionStorage.getItem('introSeen') === '1'; }catch(e){}
+  if(seen){ entered = true; intro.classList.add('gone'); document.body.classList.remove('locked'); }
+  else playHello();
+
+  $('#year').textContent = new Date().getFullYear();
+
+  /* Thème : suit le réglage de l'appareil, sauf choix manuel */
+  const themeBtn = $('#themeBtn');
+  const curTheme = () => root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const themeIcon = () => themeBtn.querySelector('use').setAttribute('href', curTheme() === 'light' ? '#i-moon' : '#i-sun');
+  function setTheme(v){ root.setAttribute('data-theme', v); themeIcon(); try{ localStorage.setItem('theme-v2', v); }catch(e){} }
+  let saved = null; try{ saved = localStorage.getItem('theme-v2'); }catch(e){}
+  if(saved) setTheme(saved); else themeIcon();
+  themeBtn.addEventListener('click', () => setTheme(curTheme() === 'light' ? 'dark' : 'light'));
+
+  /* Menu mobile */
+  $('#burger').addEventListener('click', () => { $('#nav').style.top = $('#header').offsetHeight + 'px'; $('#nav').classList.toggle('open'); });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => $('#nav').classList.remove('open')));
+
+  /* Machine à écrire */
+  const ROLES = {fr:['Profil hybride finance & informatique', 'Technicienne support en apprentissage', 'Automatisation avec Excel & VBA', 'Future spécialiste des SI financiers'],
+                 en:['Hybrid finance & IT profile', 'Apprentice IT support technician', 'Automation with Excel & VBA', 'Future financial IS specialist']};
+  let ri = 0, ci = 0, del = false;
+  const typed = $('#typed');
+  function showRole(){ typed.textContent = ROLES[LANG][ri]; }
+  showRole(); typed.classList.add('in');
+  setInterval(() => {
+    if(reduce) return;
+    typed.classList.remove('in');
+    setTimeout(() => { ri = (ri + 1) % ROLES[LANG].length; showRole(); typed.classList.add('in'); }, 450);
+  }, 3400);
+
+  /* Scroll */
+  const sections = $$('main section');
+  const navLinks = $$('#nav a');
+  function onScroll(){
+    const h = document.documentElement;
+    $('#header').classList.toggle('scrolled', scrollY > 20);
+    $('#toTop').classList.toggle('show', scrollY > 500);
+    let cur = 'accueil';
+    const mid = innerHeight / 2;
+    sections.forEach(s => { if(s.getBoundingClientRect().top <= mid) cur = s.id; });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+cur));
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  $('#toTop').addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+
+  /* Navigation : centre le bloc de la section à l'écran */
+  function absTop(el){ let t = 0; while(el){ t += el.offsetTop; el = el.offsetParent; } return t; }
+  function scrollToSection(id){
+    if(id === 'accueil'){ scrollTo({top:0, behavior:'smooth'}); return; }
+    const sec = document.getElementById(id); if(!sec) return;
+    const box = sec.querySelector('.section-box') || sec;
+    const headerH = $('#header').offsetHeight;
+    const avail = innerHeight - headerH;
+    const top = absTop(box), h = box.offsetHeight;
+    const y = h < avail - 40
+      ? top - headerH - (avail - h) / 2   // bloc plus petit que l'écran : centré
+      : top - headerH - 20;               // bloc plus grand : aligné juste sous l'en-tête
+    scrollTo({top:Math.max(0, y), behavior:'smooth'});
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    if(!id || !document.getElementById(id)) return;
+    a.addEventListener('click', e => { e.preventDefault(); scrollToSection(id); history.replaceState(null, '', '#'+id); });
+  });
+
+  /* Apparitions, barres, compteurs */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add('visible');
+      el.querySelectorAll('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+      el.querySelectorAll('[data-count]').forEach(c => {
+        if(c.dataset.done) return; c.dataset.done = 1;
+        const end = +c.dataset.count; let n = 0;
+        const tm = setInterval(() => { n++; c.textContent = n + (n === end ? sfx(c) : ''); if(n >= end){ clearInterval(tm); c.dataset.fin = 1; } }, 1200/end);
+      });
+      io.unobserve(el);
+    });
+  }, {threshold:.12});
+  startReveals = () => $$('.reveal').forEach(el => io.observe(el));
+  if(entered) startReveals();
+
+  /* Filtres projets */
+  $$('.filter').forEach(btn => btn.addEventListener('click', () => {
+    $$('.filter').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.f;
+    $$('.project').forEach(p => {
+      const show = f === 'all' || p.dataset.cat === f;
+      if(show){ p.classList.remove('hidden'); p.animate([{opacity:0, transform:'scale(.94)'},{opacity:1, transform:'scale(1)'}], {duration:400, easing:'ease-out'}); }
+      else p.classList.add('hidden');
+    });
+  }));
+
+  /* Recherche */
+  const index = [];
+  function buildIndex(){
+    index.length = 0;
+    sections.forEach(s => index.push({title:s.querySelector('h2') ? s.querySelector('h2').textContent : t('Accueil','Home'), text:(s.dataset.title||'')+' '+(s.querySelector('h2')?s.querySelector('h2').textContent:''), el:s, tag:t('Section','Section')}));
+    $$('.project').forEach(p => index.push({title:p.querySelector('h3').textContent, text:p.textContent+' '+p.dataset.search, el:p, tag:t('Projet','Project'), desc:p.querySelector('p').textContent}));
+    $$('.skill-card .bar-top span:first-child, .skill-card .tags span').forEach(s => index.push({title:s.textContent, text:s.textContent, el:s.closest('.skill-card'), tag:t('Compétence','Skill')}));
+    $$('.syn tbody tr').forEach(r => index.push({title:r.querySelector('strong').textContent, text:r.textContent+' synthèse summary réalisation', el:r, tag:t('Réalisation','Achievement'), desc:r.querySelector('small').textContent}));
+    $$('.exp').forEach(x => index.push({title:x.querySelector('h3').textContent, text:x.textContent, el:x, tag:t('Expérience','Experience'), desc:x.querySelector('.where').textContent.trim()+' · '+x.querySelector('.date').textContent}));
+    $$('.tl-item').forEach(x => index.push({title:x.querySelector('h4').textContent, text:x.textContent, el:x, tag:t('Formation','Education'), desc:x.querySelector('.date').textContent}));
+    $$('#apropos .tags span').forEach(s => index.push({title:s.textContent, text:s.textContent+' loisirs hobbies', el:s.parentElement, tag:t('Loisir','Hobby')}));
+    index.push({title:t('Recommandation — Chrystèle Douy','Recommendation — Chrystèle Douy'), text:$('.quote').textContent+' recommandation avis recommendation', el:$('.quote'), tag:t('Avis','Review'), desc:'APRIL Santé Prévoyance'});
+    $$('.veille-card').forEach(x => index.push({title:x.querySelector('h4').textContent, text:x.textContent, el:x, tag:t('Veille','Tech watch'), desc:x.querySelector('p').textContent}));
+    $$('.article').forEach(x => index.push({title:x.querySelector('h4').textContent, text:x.textContent, el:x, tag:t('Article','Article'), desc:x.querySelector('.art-date').textContent+' · '+x.querySelector('.art-src').textContent}));
+    $$('.c-link').forEach(x => index.push({title:x.querySelector('strong').textContent, text:x.textContent+' contact', el:x, tag:'Contact', desc:x.querySelector('small').textContent}));
+  }
+  buildIndex();
+
+  const input = $('#searchInput'), results = $('#results');
+  let sel = -1;
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function hl(text, q){
+    const i = norm(text).indexOf(norm(q));
+    if(i < 0) return esc(text);
+    return esc(text.slice(0,i)) + '<mark>' + esc(text.slice(i, i+q.length)) + '</mark>' + esc(text.slice(i+q.length));
+  }
+  function render(){
+    const q = input.value.trim();
+    sel = -1;
+    if(!q){ results.classList.remove('open'); return; }
+    const seen = new Set();
+    const found = index.filter(it => norm(it.text).includes(norm(q))).filter(it => { const k = it.tag+it.title; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+    results.innerHTML = found.length
+      ? found.map(it => `<a href="#" data-i="${index.indexOf(it)}"><span class="tag">${it.tag}</span><span>${hl(it.title, q)}${it.desc ? `<small>${esc(it.desc.slice(0,70))}${it.desc.length>70?'…':''}</small>` : ''}</span></a>`).join('')
+      : `<div class="empty">${t('Aucun résultat pour','No results for')} « ${esc(q)} »</div>`;
+    results.classList.add('open');
+  }
+  function go(i){
+    const it = index[i]; if(!it) return;
+    if(it.el.classList.contains('project') && it.el.classList.contains('hidden')) document.querySelector('.filter[data-f="all"]').click();
+    it.el.scrollIntoView({behavior:'smooth', block:'center'});
+    it.el.classList.remove('flash'); void it.el.offsetWidth; it.el.classList.add('flash');
+    results.classList.remove('open'); input.blur();
+  }
+  input.addEventListener('input', render);
+  input.addEventListener('focus', render);
+  results.addEventListener('click', e => { const a = e.target.closest('a'); if(a){ e.preventDefault(); go(+a.dataset.i); } });
+  input.addEventListener('keydown', e => {
+    const items = results.querySelectorAll('a');
+    if(e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.min(sel+1, items.length-1); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.max(sel-1, 0); }
+    else if(e.key === 'Enter'){ e.preventDefault();
+      if(['terminal','/terminal','term','cmd','bash','sudo'].includes(input.value.trim().toLowerCase())){ input.value = ''; results.classList.remove('open'); input.blur(); openTerm(); return; }
+      const it = items[sel] || items[0]; if(it) go(+it.dataset.i); return; }
+    else if(e.key === 'Escape'){ results.classList.remove('open'); input.blur(); return; }
+    items.forEach((a,i) => a.classList.toggle('sel', i === sel));
+    if(items[sel]) items[sel].scrollIntoView({block:'nearest'});
+  });
+  document.addEventListener('click', e => { if(!e.target.closest('.search')) results.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); input.focus(); input.select(); } });
+
+  /* Téléchargement du CV : passe par la fenêtre de confirmation quand la page est publiée */
+  let dl = null;
+  if(window.claude && typeof window.claude.use === 'function'){
+    window.claude.use('downloads').then(d => { dl = d; }).catch(() => {});
+  }
+  $('#cvBtn').addEventListener('click', async e => {
+    if(!dl) return; // fichier ouvert en local : le lien classique suffit
+    e.preventDefault();
+    try{
+      const res = await fetch('cv-lyria-laouedj.pdf');
+      if(!res.ok) throw new Error('fetch');
+      await dl.save({filename:'CV-Lyria-Laouedj.pdf', data: await res.blob()});
+      toast(t('Le CV a bien été téléchargé.','The CV has been downloaded.'));
+    }catch(err){
+      if(err && err.code === 'declined') return;
+      if(err && err.code === 'rate_limited'){ toast(t('Un téléchargement est déjà en cours.','A download is already in progress.')); return; }
+      toast(t('Le téléchargement est indisponible pour le moment.','Download is unavailable right now.'));
+    }
+  });
+
+
+  /* ===== Fiches détaillées ===== */
+  const modal = $('#modal'), mBody = $('#mBody');
+  let lastFocus = null;
+  function escH(x){ return String(x).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+  function openReal(key){
+    const r = REAL[key]; if(!r) return;
+    const d = r[LANG];
+    lastFocus = document.activeElement;
+    mBody.innerHTML = `
+      <div class="m-head"><span class="m-place">${escH(d.place)}</span><h3 id="mTitle">${escH(d.title)}</h3></div>
+      <div class="m-grid">
+        <div class="m-sec"><h4>${t('Contexte','Context')}</h4><p>${escH(d.ctx)}</p></div>
+        <div class="m-sec"><h4>${t('Objectif','Goal')}</h4><p>${escH(d.goal)}</p></div>
+      </div>
+      <div class="m-sec"><h4>${t('Démarche','Approach')}</h4><ol class="m-steps">${d.steps.map(x => `<li>${escH(x)}</li>`).join('')}</ol></div>
+      <div class="m-sec"><h4>${t('Outils','Tools')}</h4><div class="m-chips">${d.tools.map(x => `<span>${escH(x)}</span>`).join('')}</div></div>
+      <div class="m-grid">
+        <div class="m-sec"><h4>${t('Résultat','Result')}</h4><p>${escH(d.result)}</p></div>
+        <div class="m-sec"><h4>${t("Ce que j'ai appris",'What I learned')}</h4><p>${escH(d.learn)}</p></div>
+      </div>
+      <div class="m-sec"><h4>${t('Compétences du bloc 1 mobilisées','Block 1 skills used')}</h4><div class="m-chips comp">${r.comps.map(i => `<span>C${i} · ${escH(COMPS[LANG][i-1])}</span>`).join('')}</div></div>`;
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('locked');
+    modal.querySelector('.modal-box').scrollTop = 0;
+    $('#mClose').focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('locked');
+    if(lastFocus) lastFocus.focus();
+  }
+  $('#mClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if(e.target === modal) closeModal(); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-real]'); if(b && !modal.contains(b)){ e.preventDefault(); openReal(b.dataset.real); } });
+  $$('.syn tbody tr').forEach(tr => tr.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openReal(tr.dataset.real); } }));
+
+  /* ===== Terminal secret ===== */
+  const secret = $('#secret'), tOut = $('#tOut'), tIn = $('#tIn');
+  const hist = []; let hi = 0;
+  function tPrint(html){ tOut.insertAdjacentHTML('beforeend', html + '\n'); tOut.scrollTop = tOut.scrollHeight; }
+  function openTerm(){
+    secret.classList.add('open'); secret.setAttribute('aria-hidden','false');
+    document.body.classList.add('locked');
+    if(!tOut.textContent) tPrint(t('<span class="ok">Accès autorisé.</span> Bienvenue dans le terminal secret de Lyria 👾\nTape <span class="pr">help</span> pour voir les commandes.','<span class="ok">Access granted.</span> Welcome to Lyria\'s secret terminal 👾\nType <span class="pr">help</span> to see the commands.'));
+    setTimeout(() => tIn.focus(), 50);
+  }
+  function closeTerm(){ secret.classList.remove('open'); secret.setAttribute('aria-hidden','true'); document.body.classList.remove('locked'); }
+  $('#tClose').addEventListener('click', closeTerm);
+  secret.addEventListener('click', e => { if(e.target === secret) closeTerm(); else tIn.focus(); });
+  function matrix(){
+    const c = document.createElement('canvas'); c.id = 'matrix'; document.body.appendChild(c);
+    const x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const cols = Math.floor(c.width / 16), y = Array(cols).fill(0), chars = 'アイウエオカキクケコ01VBASQL€<>/{}';
+    let n = 0;
+    const id = setInterval(() => {
+      x.fillStyle = 'rgba(13,7,24,.12)'; x.fillRect(0,0,c.width,c.height);
+      x.fillStyle = '#c084fc'; x.font = '15px monospace';
+      y.forEach((v,i) => { x.fillText(chars[Math.floor(Math.random()*chars.length)], i*16, v); y[i] = v > c.height && Math.random() > .975 ? 0 : v + 16; });
+      if(++n > 160){ clearInterval(id); c.remove(); }
+    }, 33);
+  }
+  const CMDS = {
+    help: () => t(
+      'Commandes disponibles :\n  <span class="pr">whoami</span>      qui suis-je ?\n  <span class="pr">competences</span> mes compétences\n  <span class="pr">projets</span>     mes réalisations\n  <span class="pr">contact</span>     me contacter\n  <span class="pr">cv</span>          télécharger mon CV\n  <span class="pr">theme</span>       changer de thème\n  <span class="pr">lang</span>        changer de langue\n  <span class="pr">matrix</span>      ???\n  <span class="pr">clear</span>       effacer l\'écran\n  <span class="pr">exit</span>        fermer le terminal',
+      'Available commands:\n  <span class="pr">whoami</span>      who am I?\n  <span class="pr">skills</span>      my skills\n  <span class="pr">projects</span>    my achievements\n  <span class="pr">contact</span>     contact me\n  <span class="pr">cv</span>          download my CV\n  <span class="pr">theme</span>       switch theme\n  <span class="pr">lang</span>        switch language\n  <span class="pr">matrix</span>      ???\n  <span class="pr">clear</span>       clear the screen\n  <span class="pr">exit</span>        close the terminal'),
+    whoami: () => t('Lyria Laouedj — étudiante en BTS SIO SLAM en apprentissage à Lyon.\nProfil hybride : 3 ans en comptabilité + informatique. 💼 + 💻','Lyria Laouedj — BTS SIO SLAM student, apprenticeship in Lyon.\nHybrid profile: 3 years in accounting + IT. 💼 + 💻'),
+    competences: () => t('<span class="ok">[Maîtrisé]</span>     Excel, Word\n<span class="ok">[Opérationnel]</span> VBA, PowerPoint, Sage X3, AS400, Diapason\n<span class="dim">[Apprentissage]</span> HTML/CSS, Git, modélisation de données','<span class="ok">[Proficient]</span>  Excel, Word\n<span class="ok">[Operational]</span> VBA, PowerPoint, Sage X3, AS400, Diapason\n<span class="dim">[Learning]</span>    HTML/CSS, Git, data modelling'),
+    projets: () => { setTimeout(() => { closeTerm(); scrollToSection('synthese'); }, 600); return t('Ouverture du tableau de synthèse…','Opening the summary table…'); },
+    contact: () => 'lyrialaouedj@gmail.com · LinkedIn : /in/lyria-laouedj',
+    cv: () => { setTimeout(() => $('#cvBtn').click(), 300); return t('Préparation du CV…','Preparing the CV…'); },
+    theme: () => { themeBtn.click(); return t('Thème changé ✨','Theme switched ✨'); },
+    lang: () => { setTimeout(() => $('#langBtn').click(), 100); return t('Switching to English…','Passage en français…'); },
+    matrix: () => { matrix(); return t('Wake up, Lyria… 🐇','Wake up, Lyria… 🐇'); },
+    sudo: () => '<span class="err">' + t('Bien essayé 😏 Accès refusé.','Nice try 😏 Permission denied.') + '</span>',
+    ls: () => 'accueil/  a_propos/  competences/  projets/  synthese/  experiences/  veille/  contact/  secret.txt',
+    'cat secret.txt': () => t('Tu as trouvé le terminal caché, bravo ! 🎉\nCe genre de curiosité, c\'est exactement ce que j\'aime en informatique.','You found the hidden terminal, well done! 🎉\nThat kind of curiosity is exactly what I love about IT.'),
+    date: () => new Date().toLocaleString(LANG === 'en' ? 'en-GB' : 'fr-FR'),
+    clear: () => { tOut.innerHTML = ''; return null; },
+    exit: () => { setTimeout(closeTerm, 200); return t('À bientôt 👋','See you 👋'); }
+  };
+  CMDS.skills = CMDS.competences; CMDS.projects = CMDS.projets; CMDS.aide = CMDS.help;
+  tIn.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ closeTerm(); return; }
+    if(e.key === 'ArrowUp'){ if(hi > 0){ hi--; tIn.value = hist[hi]; } e.preventDefault(); return; }
+    if(e.key === 'ArrowDown'){ if(hi < hist.length){ hi++; tIn.value = hist[hi] || ''; } e.preventDefault(); return; }
+    if(e.key !== 'Enter') return;
+    const raw = tIn.value.trim(); tIn.value = '';
+    if(!raw) return;
+    hist.push(raw); hi = hist.length;
+    tPrint(`<span class="pr">lyria@portfolio:~$</span> ${escH(raw)}`);
+    const cmd = raw.toLowerCase();
+    const f = CMDS[cmd] || (cmd.startsWith('sudo') ? CMDS.sudo : null);
+    if(!f){ tPrint(`<span class="err">${t('Commande introuvable','Command not found')} : ${escH(raw)}</span> — ${t('tape','type')} <span class="pr">help</span>`); return; }
+    const out = f(); if(out !== null) tPrint(out);
+  });
+  // Code Konami : ↑ ↑ ↓ ↓ ← → ← → B A
+  const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a']; let kp = 0;
+  document.addEventListener('keydown', e => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    kp = (e.key.toLowerCase() === KONAMI[kp].toLowerCase()) ? kp + 1 : (e.key === KONAMI[0] ? 1 : 0);
+    if(kp === KONAMI.length){ kp = 0; openTerm(); matrix(); }
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape'){ if(modal.classList.contains('open')) closeModal(); } });
+
+
+  /* ===== Version anglaise ===== */
+  const EN = {"Claude (IA)": "Claude (AI)", "★ Projet phare": "★ Key project", "Problématique :": "Question:", "comment savoir à tout moment ce qu'il y a en stock, à qui appartient chaque appareil et ce qui a bougé entre deux inventaires ?": "how can we know at any time what is in stock, who owns each device and what moved between two inventories?", "Fonctions :": "Features:", "scan des n° de série et des codes EAN, entrées, sorties et changements de propriétaire, inventaires hebdomadaires et trimestriels avec écarts, étiquettes, exports Excel": "scanning serial numbers and EAN codes, stock in, stock out and owner changes, weekly and quarterly inventories with discrepancies, labels, Excel exports", "Pensé pour le terrain :": "Built for the field:", "mode mémoire de la douchette pour la cave sans réseau, analyse de photos par IA pour le matériel sans code-barre, trois niveaux d'accès": "barcode reader memory mode for the basement with no network, AI photo analysis for equipment without a barcode, three access levels", "Résultat :": "Result:", "une version de test présentée à mon tuteur, avec une procédure d'utilisation et un programme d'évolution sur six mois": "a test version presented to my tutor, with a user guide and a six-month development plan", "Douchette code-barre": "Barcode reader", "Application": "App", "Outil de stock et d'inventaire Agil'it": "Agil'it stock and inventory tool", "Application web qui remplace le suivi à la main du matériel informatique du service : chaque PC, écran ou câble est scanné à la douchette, rattaché à son propriétaire et suivi à chaque mouvement.": "Web app that replaces manual tracking of the department's IT equipment: every laptop, screen or cable is scanned with a barcode reader, linked to its owner and tracked at every movement.", "Agil'it (CERFRANCE)": "Agil'it (CERFRANCE)", "Contrôle des soldes": "Balance check", "Automatisation": "Automation", "Convertisseur de relevés bancaires": "Bank statement converter", "Transforme le relevé bancaire d'un client (PDF, Excel ou CSV) en fichier CFONB 120 importable dans ISACOMPTA, après un contrôle automatique des soldes. Tout est traité dans le navigateur : aucune donnée n'est envoyée.": "Turns a client's bank statement (PDF, Excel or CSV) into a CFONB 120 file that ISACOMPTA can import, after an automatic balance check. Everything runs in the browser: no data is sent anywhere.", "Saisie comptable": "Bookkeeping", "IA": "AI", "Banque de prompts Copilot Cerfrance": "Copilot prompt library for Cerfrance", "Site interne qui propose aux collaborateurs des prompts et des agents Microsoft Copilot prêts à l'emploi pour leur métier : préparer un bilan agricole, expliquer la TVA ou les cotisations MSA, relancer des pièces manquantes… avec un générateur guidé et des guides illustrés.": "Internal site offering colleagues ready-to-use Microsoft Copilot prompts and agents for their job: preparing a farm balance sheet, explaining VAT or MSA contributions, chasing missing documents… with a guided generator and illustrated guides.", "Cerfrance": "Cerfrance", "Géolocalisation GPS": "GPS geolocation", "Pointage géolocalisé des agents": "Geolocated staff check-in", "Application où chaque agent pointe son arrivée depuis son téléphone : le pointage n'est validé que s'il se trouve dans le rayon autorisé autour de son site. Le responsable suit la journée, consulte l'historique du mois et l'exporte vers Excel.": "App where each agent checks in from their phone: the check-in is only approved if it is within the allowed radius around their site. The manager follows the day, reviews the monthly history and exports it to Excel.", "Proposition commerciale": "Sales proposal", "Algorithme de menus": "Menu algorithm", "Version mobile": "Mobile version", "Projet perso": "Personal project", "Mijoté": "Mijoté", "Application qui compose les repas de la semaine dans un budget donné, génère la liste de courses dans l'ordre des rayons et donne des repères de nutrition et de sport. Le menu s'ajuste seul si le budget ou le nombre de personnes change.": "App that plans the week's meals within a set budget, builds the shopping list in aisle order and gives nutrition and exercise tips. The menu adjusts itself when the budget or the number of people changes.", "Projet personnel": "Personal project", "Import CSV / OFX": "CSV / OFX import", "Calcul au prorata": "Proportional split", "Équitable": "Équitable", "Application de comptes pour les couples : elle calcule la part de chacun dans les dépenses communes selon les revenus, importe les relevés bancaires (CSV ou OFX) en devinant les catégories et peut compter le temps passé aux tâches du foyer.": "Shared-budget app for couples: it works out each person's share of common expenses based on income, imports bank statements (CSV or OFX) while guessing categories, and can count time spent on household tasks.", "Les outils ci-dessous ont été développés avec l'aide de Claude, une IA : j'ai défini les besoins, testé chaque version et ajusté jusqu'au bon résultat.": "The tools below were built with the help of Claude, an AI: I defined the needs, tested each version and refined it until it worked.", "Applications": "Apps", "Perso": "Personal", "Conception d'un outil web de gestion du stock et des inventaires": "Designing a web tool for stock and inventory management", "Création d'une banque de prompts Copilot pour les collaborateurs": "Building a Copilot prompt library for colleagues", "Passer": "Skip", "Entrer": "Enter", "BTS SIO · SLAM": "BTS SIO · SLAM", "BTS SIO ·": "BTS SIO ·", "Entrer sur le site": "Enter the site", "ou appuie sur": "or press", "Entrée": "Enter", "Accueil": "Home", "À propos": "About", "Compétences": "Skills", "Projets": "Projects", "Synthèse": "Summary", "Expériences": "Experience", "Avis": "Reviews", "Veille": "Tech watch", "En apprentissage · Technicienne support chez Agil'it (CERFRANCE)": "Apprenticeship · IT support technician at Agil'it (CERFRANCE)", "Bonjour, je suis": "Hello, I am", "Étudiante en": "Student in", "en apprentissage à Lyon, après trois années d'alternance en comptabilité. Mon objectif : travailler à l'interface entre la": "on an apprenticeship in Lyon, after three years of work-study in accounting. My goal: to work at the crossroads of", "finance": "finance", "et l'": "and ", "informatique": "IT", ", et évoluer vers les systèmes d'information financiers.": ", and move towards financial information systems.", "Voir mes projets": "See my projects", "Télécharger mon CV": "Download my CV", "d'alternance en comptabilité": "of work-study in accounting", "logiciels métiers maîtrisés": "business software tools mastered", "de conservatoire": "at music conservatory", "À propos de moi": "About me", "Finance": "Finance", "Informatique": "IT", "Après trois ans d'alternance au service comptable d'APRIL Santé Prévoyance, j'ai découvert que ce qui me passionnait le plus, c'était d'": "After three years of work-study in the accounting department of APRIL Santé Prévoyance, I realised that what I enjoyed most was to", "automatiser et d'optimiser": "automate and optimise", "les processus. C'est en développant un tableau de bord KPI en VBA que j'ai décidé de me tourner vers l'informatique.": "processes. Building a KPI dashboard in VBA is what made me decide to move into IT.", "Le BTS SIO est pour moi l'occasion d'acquérir de solides bases techniques, tout en mettant à profit ma rigueur, ma curiosité et mon esprit d'analyse. Je suis en apprentissage : 2 jours à l'école, 3 jours en entreprise.": "The BTS SIO gives me the chance to build solid technical foundations while using my rigour, curiosity and analytical mind. I am on an apprenticeship: 2 days at school, 3 days at work.", "BTS SIO en apprentissage — Nexa Digital School": "BTS SIO apprenticeship — Nexa Digital School", "Technicienne support — Agil'it (CERFRANCE)": "IT support technician — Agil'it (CERFRANCE)", "Déléguée de classe": "Class representative", "Centres d'intérêt": "Interests", "8 ans de conservatoire": "8 years of music conservatory", "Vie associative": "Volunteering", "Mon parcours": "My background", "BTS SIO (option SLAM)": "BTS SIO (SLAM option)", "Nexa Digital School — en apprentissage, 2 jours à l'école / 3 jours en entreprise.": "Nexa Digital School — apprenticeship, 2 days at school / 3 days at work.", "DCG — L1, L2, L3": "DCG (accounting and management degree) — years 1, 2, 3", "ENGDE (École supérieure de gestion et d'expertise comptable), en alternance chez APRIL Santé Prévoyance.": "ENGDE (school of management and accounting), work-study at APRIL Santé Prévoyance.", "Baccalauréat": "Baccalaureate", "Obtention du baccalauréat.": "French high-school diploma obtained.", "Maîtrisé : je l'utilise au quotidien en autonomie": "Proficient: I use it daily on my own", "Opérationnel : je l'utilise régulièrement": "Operational: I use it regularly", "En apprentissage : je le découvre en formation": "Learning: I am discovering it in class", "Bureautique & automatisation": "Office tools & automation", "Maîtrisé": "Proficient", "VBA (macros, boutons interactifs)": "VBA (macros, interactive buttons)", "Opérationnel": "Operational", "Macros d'import d'écritures": "Journal entry import macros", "Logiciels & métier finance": "Finance software & skills", "Écritures comptables": "Journal entries", "Rapprochement bancaire": "Bank reconciliation", "Lettrage": "Account matching", "Déclaration de TVA": "VAT return", "Clôture mensuelle": "Monthly closing", "Dossier de révision": "Audit file", "Contrôle interne": "Internal control", "Indicateurs KPI": "KPI indicators", "Support & informatique": "Support & IT", "Gestion de parc": "IT asset management", "Gestion du stock de matériel": "Equipment stock management", "Interventions sur site": "On-site interventions", "Rédaction de procédures": "Writing procedures", "En apprentissage au BTS": "Learning at the BTS", "Les compétences que je développe actuellement en formation.": "Skills I am currently developing in class.", "Modélisation de données": "Data modelling", "Savoir-être": "Soft skills", "Autonomie": "Autonomy", "Proactivité": "Proactivity", "Rigueur": "Rigour", "Esprit d'analyse": "Analytical mind", "Organisation": "Organisation", "Capacité d'apprentissage": "Fast learner", "Support & mise à disposition de services": "Support & IT service delivery", "Gestion du patrimoine informatique, traitement des incidents, documentation.": "IT asset management, incident handling, documentation.", "Conception & développement d'applications": "Application design & development", "Analyse du besoin, développement, tests et déploiement.": "Needs analysis, development, testing and deployment.", "Cybersécurité des services": "IT service cybersecurity", "Protection des données, sécurisation du code, RGPD.": "Data protection, secure code, GDPR.", "Mes projets": "My projects", "Tous": "All", "Automatisation": "Automation", "★ Projet phare": "★ Key project", "Tableau de bord KPI comptable": "Accounting KPI dashboard", "Conception de A à Z d'un tableau de bord Excel pour donner à la manager du service comptable une vue d'ensemble de l'activité, sans avoir à interroger chaque comptable individuellement.": "End-to-end design of an Excel dashboard giving the accounting manager an overview of activity, without having to ask each accountant individually.", "Problématique :": "Question:", "comment transformer les données quotidiennes de l'équipe en indicateurs synthétiques pour suivre l'activité, la charge de travail et les résultats ?": "how can the team's daily data be turned into summary indicators to track activity, workload and results?", "Démarche :": "Approach:", "analyse de sources de données hétérogènes, premier essai avec Power Query, puis choix de macros VBA plus simples à maintenir": "analysis of varied data sources, a first attempt with Power Query, then VBA macros that are easier to maintain", "Réalisation :": "Build:", "bouton de mise à jour, onglet « Paramètres » pour changer d'année en un clic, graphiques organisés par sections (métiers, courtiers, banques, frais généraux)": "update button, « Settings » tab to change year in one click, charts organised by section (business lines, brokers, banks, overheads)", "Résultat :": "Result:", "les indicateurs clés accessibles en quelques clics pour préparer réunions et séminaires, et un outil pensé pour durer après mon départ": "key indicators in a few clicks to prepare meetings and seminars, and a tool built to last after I leave", "Graphiques": "Charts", "Réalisé chez APRIL Santé Prévoyance": "Built at APRIL Santé Prévoyance", "Voir le détail": "See details", "Procédures du support": "Support procedures", "Création et mise à jour des procédures internes du support informatique pour harmoniser et accélérer le traitement des demandes.": "Writing and updating internal IT support procedures to standardise and speed up request handling.", "Ce portfolio": "This portfolio", "Site d'une seule page réalisé avec l'aide d'une IA, que j'ai personnalisé avec mon contenu : animations, recherche instantanée, thème clair/sombre et design adapté aux mobiles.": "Single-page site built with the help of an AI and customised with my own content: animations, instant search, light/dark theme and mobile-friendly design.", "Vous y êtes !": "You're here!", "Projets BTS SIO — à venir": "BTS SIO projects — coming soon", "Les applications web, bases de données et projets réalisés pendant ma formation viendront s'ajouter ici au fil des semestres.": "The web apps, databases and projects I build during my course will be added here semester by semester.", "Tableau de synthèse": "Summary table", "Mes réalisations et les compétences du": "My achievements and the skills from", "bloc 1 du BTS SIO": "block 1 of the BTS SIO", "(support et mise à disposition de services informatiques) qu'elles mobilisent. Clique sur une ligne pour voir le détail.": "(IT support and service delivery) that they use. Click a row to see the details.", "Réalisation": "Achievement", "Traitement des demandes au support": "Handling support requests", "Gestion du stock et du matériel": "Stock and equipment management", "Projet personnel": "Personal project", "Veille technologique": "Tech watch", "Gérer le patrimoine informatique": "Manage IT assets", "Répondre aux incidents et aux demandes d'assistance et d'évolution": "Handle incidents and support or change requests", "Développer la présence en ligne de l'organisation": "Develop the organisation's online presence", "Travailler en mode projet": "Work in project mode", "Mettre à disposition des utilisateurs un service informatique": "Provide users with an IT service", "Organiser son développement professionnel": "Organise professional development", "Août 2026 — aujourd'hui": "August 2026 — present", "En poste": "Current", "Technicienne support": "IT support technician", "Agil'it (CERFRANCE) — apprentissage": "Agil'it (CERFRANCE) — apprenticeship", "Traitement des demandes utilisateurs via l'outil de ticketing": "Handling user requests through the ticketing tool", "Interventions et déplacements sur site": "On-site interventions and travel", "Gestion du stock et du matériel informatique": "Managing IT equipment and stock", "Création et mise à jour des procédures": "Writing and updating procedures", "Juin 2023 — juillet 2026 · 3 ans": "June 2023 — July 2026 · 3 years", "Aide comptable": "Accounting assistant", "APRIL Santé Prévoyance — alternance": "APRIL Santé Prévoyance — work-study", "Écritures comptables et saisie des frais généraux": "Journal entries and overhead bookkeeping", "Rapprochements bancaires sur deux comptes (environ 100 flux par jour) et régularisation des erreurs": "Bank reconciliations on two accounts (about 100 transactions a day) and error corrections", "Gestion des justificatifs bancaires, suivi des factures, lettrages": "Managing bank records, tracking invoices, account matching", "Lettrage des comptes d'attente en clôture mensuelle": "Clearing suspense accounts at monthly closing", "Préparation de la déclaration de TVA de la filiale": "Preparing the subsidiary's VAT return", "Conception du tableau de bord KPI en VBA": "Designing the KPI dashboard in VBA", "2026 — 2027 · Engagement": "2026 — 2027 · Involvement", "Représentation de la classe auprès de l'équipe pédagogique": "Representing the class to the teaching staff", "Participation aux conseils de classe": "Taking part in class councils", "Relais d'informations et écoute des camarades": "Passing on information and listening to classmates", "2021 — 2022 · Bénévolat": "2021 — 2022 · Volunteering", "Créatrice d'un club de musique": "Founder of a music club", "Au lycée": "In high school", "Création et animation du club": "Creating and running the club", "Préparation des cours": "Preparing lessons", "Organisation de projets": "Organising projects", "Ils parlent de moi": "What people say", "Lyria a su démontrer son implication et son sérieux. Elle a également été force de proposition.": "Lyria showed real commitment and reliability. She also came forward with ideas.", "Elle a mené à bien un projet de A à Z pour développer un suivi automatisé de KPI. Son projet de poursuite d'études en BTS SIO s'inscrit parfaitement dans la continuité de son profil hybride entre gestion et développement.": "She carried out a project from start to finish to build automated KPI tracking. Her plan to continue her studies with a BTS SIO fits perfectly with her hybrid profile between management and development.", "Responsable comptable — APRIL Santé Prévoyance": "Accounting manager — APRIL Santé Prévoyance", "Implication": "Commitment", "Sérieux": "Reliability", "Force de proposition": "Proactive ideas", "Optimisation des processus": "Process optimisation", "Profil hybride gestion / développement": "Hybrid management / development profile", "Sujet : l'automatisation et l'IA dans la finance": "Topic: automation and AI in finance", "Comment l'automatisation et l'intelligence artificielle transforment les métiers de la comptabilité et de la finance : gains de productivité, fiabilité des données, sécurité et nouvelles compétences à acquérir.": "How automation and artificial intelligence are changing accounting and finance jobs: productivity gains, data reliability, security and new skills to learn.", "Automatisation comptable": "Accounting automation", "Macros, RPA et outils d'IA pour la saisie, le lettrage et les rapprochements.": "Macros, RPA and AI tools for data entry, account matching and reconciliations.", "Sécurité des données": "Data security", "Protection des données financières, cybersécurité et conformité RGPD.": "Protecting financial data, cybersecurity and GDPR compliance.", "Facturation électronique": "E-invoicing", "La réforme entrée en vigueur le 1er septembre 2026 et son impact sur la saisie et la recherche des justificatifs.": "The reform that came into force on 1 September 2026 and its impact on data entry and finding supporting documents.", "Outils de veille": "Watch tools", "Flux RSS, newsletters spécialisées, LinkedIn et sites de référence.": "RSS feeds, specialised newsletters, LinkedIn and reference websites.", "Mes dernières lectures": "My latest reads", "26 août 2026": "26 August 2026", "Facturation électronique : ce qui change au 1er septembre 2026": "E-invoicing: what changes on 1 September 2026", "Depuis le 1er septembre 2026, toutes les entreprises doivent pouvoir recevoir des factures électroniques, et les grandes entreprises et ETI doivent aussi en émettre. Les PME et micro-entreprises suivront le 1er septembre 2027. Les factures passent par des plateformes agréées, dans des formats structurés (UBL, CII, Factur-X) : un simple PDF envoyé par e-mail ne suffit plus.": "Since 1 September 2026, all French companies must be able to receive electronic invoices, and large and mid-sized companies must also issue them. SMEs and micro-businesses will follow on 1 September 2027. Invoices go through approved platforms, in structured formats (UBL, CII, Factur-X): a PDF sent by email is no longer enough.", "Ce que j'en retiens :": "My takeaway:", "moins de saisie manuelle et des données plus fiables pour les services comptables, mais des outils et des processus à adapter.": "less manual entry and more reliable data for accounting teams, but tools and processes to adapt.", "Lire l'article": "Read the article (FR)", "2 février 2026": "2 February 2026", "Les Echos, via RSM France": "Les Echos, via RSM France", "Les experts-comptables face à l'intelligence artificielle": "Accountants facing artificial intelligence", "Un associé du cabinet RSM explique que l'automatisation et l'IA bousculent le modèle de la profession comptable, notamment en mettant la pression sur les honoraires. Selon lui, la profession doit se préparer dès maintenant pour ne pas subir ce changement.": "A partner at RSM explains that automation and AI are shaking up the accounting profession, notably by putting pressure on fees. In his view, the profession must prepare now so as not to suffer this change.", "les tâches répétitives seront de plus en plus automatisées, et les profils qui comprennent à la fois la comptabilité et l'informatique seront recherchés.": "repetitive tasks will be increasingly automated, and people who understand both accounting and IT will be in demand.", "5 janvier 2026": "5 January 2026", "Fraude au président et faux RIB : les nouvelles méthodes": "CEO fraud and fake bank details: the new methods", "Les fraudeurs usurpent l'identité d'un dirigeant ou d'un salarié pour obtenir un virement ou un changement de coordonnées bancaires. Ils utilisent désormais aussi les messageries instantanées, l'ingénierie sociale et parfois des deepfakes. L'article recommande de séparer la saisie et le paiement, et de toujours vérifier une demande par un canal habituel.": "Fraudsters impersonate an executive or an employee to obtain a transfer or a change of bank details. They now also use instant messaging, social engineering and sometimes deepfakes. The article recommends separating data entry from payment, and always checking a request through a usual channel.", "la sécurité ne repose pas que sur la technique, le contrôle interne et la vigilance des équipes comptables sont la première protection.": "security is not only technical: internal control and accounting teams' vigilance are the first line of defence.", "Me contacter": "Contact me", "Une question, une opportunité ou l'envie d'échanger sur un projet entre finance et informatique ? N'hésitez pas à me contacter !": "A question, an opportunity or a project between finance and IT you'd like to discuss? Feel free to get in touch!", "Téléphone": "Phone", "Localisation": "Location", "Votre nom": "Your name", "Votre e-mail": "Your email", "Objet": "Subject", "Votre message": "Your message", "Envoyer le message": "Send message", "Psst… tape « terminal » dans la barre de recherche.": "Psst… type « terminal » in the search bar.", "lyria@portfolio:~ — terminal secret": "lyria@portfolio:~ — secret terminal"};
+  const EN_ATTR = {"Entrée sur le portfolio": "Portfolio entrance", "Rechercher…": "Search…", "Rechercher dans le portfolio": "Search the portfolio", "Changer de langue": "Switch language", "English version": "Version française", "Changer de thème": "Switch theme", "Descendre": "Scroll down", "Fermer": "Close", "Commande": "Command", "Retour en haut": "Back to top", "Gérer le patrimoine informatique": "Manage IT assets", "Répondre aux incidents et aux demandes d'assistance et d'évolution": "Handle incidents and support or change requests", "Développer la présence en ligne de l'organisation": "Develop the organisation's online presence", "Travailler en mode projet": "Work in project mode", "Mettre à disposition des utilisateurs un service informatique": "Provide users with an IT service", "Organiser son développement professionnel": "Organise professional development"};
+  const origText = new WeakMap(), origAttr = new WeakMap();
+  const SKIP = 'script,style,svg,.phone,.mac-code,#helloWord,#mBody,#tOut,#typed,#introName';
+  function applyLang(){
+    root.lang = LANG;
+    document.title = t('Laouedj Lyria — Portfolio BTS SIO SLAM', 'Laouedj Lyria — BTS SIO SLAM Portfolio');
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: n => {
+      const p = n.parentElement; if(!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; }});
+    const nodes = []; while(w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => {
+      if(!origText.has(n)) origText.set(n, n.nodeValue);
+      const o = origText.get(n), k = o.trim();
+      n.nodeValue = (LANG === 'en' && EN[k] !== undefined) ? o.replace(k, EN[k]) : o;
+    });
+    $$('[placeholder],[aria-label],[title]').forEach(e => {
+      if(e.closest('svg')) return;
+      let m = origAttr.get(e);
+      if(!m){ m = {}; ['placeholder','aria-label','title'].forEach(a => { if(e.hasAttribute(a)) m[a] = e.getAttribute(a); }); origAttr.set(e, m); }
+      for(const a in m) e.setAttribute(a, LANG === 'en' && EN_ATTR[m[a]] ? EN_ATTR[m[a]] : m[a]);
+    });
+    $$('[data-count]').forEach(c => { if(c.dataset.fin) c.textContent = c.dataset.count + sfx(c); });
+    const lb = $('#langBtn'); lb.textContent = LANG === 'en' ? 'FR' : 'EN'; lb.title = LANG === 'en' ? 'Version française' : 'English version';
+    buildIndex();
+  }
+  $('#langBtn').addEventListener('click', () => {
+    LANG = LANG === 'en' ? 'fr' : 'en';
+    ri = 0; showRole();
+    try{ localStorage.setItem('lang', LANG); }catch(e){}
+    applyLang();
+    toast(t('Version française', 'English version'));
+  });
+  if(LANG === 'en') applyLang();
+
+
+  /* ===== Écran verrouillé : réussites en notifications ===== */
+  {
+    const box = $('#notifs'), dEl = $('#lsDate'), tEl = $('#lsTime');
+    const WINS = [
+      ['#8e3fd6','i-box',"Agil'it",['Outil de stock et d\'inventaire prêt : version de test présentée à mon tuteur','Stock and inventory tool ready: test version presented to my tutor']],
+      ['#1f8a4c','i-chart','APRIL',['Tableau de bord KPI livré, prêt pour les réunions de la manager','KPI dashboard delivered, ready for the manager\'s meetings']],
+      ['#ff375f','i-user','Nexa Digital School',['Je suis déléguée de ma classe de BTS SIO','I am my BTS SIO class representative']],
+      ['#0a7cff','i-euro',['Comptabilité','Accounting'],['Relevé converti en CFONB 120, soldes vérifiés','Statement converted to CFONB 120, balances checked']],
+      ['#ff9f0a','i-ai','Cerfrance',['Banque de prompts Copilot en ligne pour les collaborateurs','Copilot prompt library live for colleagues']],
+      ['#5e5ce6','i-cap',['Parcours','Journey'],['3 ans d\'alternance en comptabilité, maintenant cap sur l\'informatique','3 years of accounting work-study, now heading into IT']],
+      ['#1d1d1f','i-arrow',['Objectif','Goal'],['Prochaine étape : les systèmes d\'information financiers','Next step: financial information systems']]
+    ];
+    const pick = v => Array.isArray(v) ? (LANG === 'en' ? v[1] : v[0]) : v;
+    function clock(){
+      const n = new Date(), loc = LANG === 'en' ? 'en-GB' : 'fr-FR';
+      dEl.textContent = n.toLocaleDateString(loc, {weekday:'long', day:'numeric', month:'long'});
+      tEl.textContent = n.toLocaleTimeString(loc, {hour:'2-digit', minute:'2-digit'});
+    }
+    function make(w, fresh){
+      const el = document.createElement('div');
+      el.className = 'notif' + (fresh ? ' enter' : '');
+      const ic = document.createElement('span'); ic.className = 'ic'; ic.style.background = w[0];
+      ic.innerHTML = `<svg><use href="#${w[1]}"/></svg>`;
+      const tx = document.createElement('div'); tx.className = 'tx';
+      const hd = document.createElement('div'); hd.className = 'hd';
+      const b = document.createElement('b'); b.textContent = pick(w[2]);
+      const tm = document.createElement('span'); tm.textContent = t('maintenant', 'now');
+      hd.append(b, tm);
+      const p = document.createElement('p'); p.textContent = pick(w[3]);
+      tx.append(hd, p); el.append(ic, tx);
+      return el;
+    }
+    let wi = 0;
+    function push(){
+      const el = make(WINS[wi % WINS.length], true); wi++;
+      box.prepend(el);
+      [...box.children].slice(1).forEach(c => { const s2 = c.querySelector('.hd span'); if(s2) s2.textContent = t('à l\'instant', 'just now'); });
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('enter')));
+      const kids = [...box.children];
+      if(kids.length > 3){ const last = kids[kids.length - 1]; last.classList.add('leave'); setTimeout(() => last.remove(), 500); }
+    }
+    function restart(){ box.innerHTML = ''; wi = 0; clock(); if(reduce){ WINS.slice(0, 3).forEach(w => box.append(make(w, false))); } }
+    restart();
+    setInterval(clock, 30000);
+    if(!reduce){
+      const tick = () => { if(entered && !document.hidden) push(); };
+      setTimeout(function loop(){ tick(); setTimeout(loop, box.children.length < 3 ? 1100 : 2600); }, 600);
+    }
+    $('#langBtn').addEventListener('click', () => setTimeout(restart, 0));
+  }
+
+  /* Formulaire : ouvre la messagerie avec le message pré-rempli */
+  function toast(msg){ $('#toastMsg').textContent = msg; $('#toast').classList.add('show'); setTimeout(() => $('#toast').classList.remove('show'), 3200); }
+  $('#contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#f-name').value, mail = $('#f-mail').value, sub = $('#f-sub').value || 'Contact depuis votre portfolio', msg = $('#f-msg').value;
+    const body = msg + '\n\n— ' + name + ' (' + mail + ')';
+    location.href = 'mailto:lyrialaouedj@gmail.com?subject=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
+    toast(t('Votre messagerie s\'ouvre avec le message prêt à envoyer.','Your mail app is opening with the message ready to send.'));
+    e.target.reset();
+  });
+})();
+</script>
+</body>
+</html>
